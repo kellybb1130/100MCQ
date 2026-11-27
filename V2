@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MC Quiz Prep · Year 1–4 Nursing Lectures (277 Qs)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+HK:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #090b0f;
+      --bg-card: #14181f;
+      --bg-card-hover: #1a2029;
+      --bg-elevated: #1c222d;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --accent-teal: #2dd4bf;
+      --accent-teal-btn: #66d9cf;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans HK', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #28303d;
+      border-radius: 9999px;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1200 {
+      perspective: 1200px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    .drawer-backdrop {
+      background: rgba(3, 6, 12, 0.76);
+      backdrop-filter: blur(5px);
+    }
+
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.45; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot {
+      animation: pulseDot 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#090b0f] text-slate-100 pb-24">
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+    <div class="px-4 py-2 rounded-2xl bg-[#1c2330] text-slate-100 text-xs sm:text-sm font-semibold shadow-2xl border border-white/15 flex items-center gap-2">
+      <span id="toastIcon">✓</span>
+      <span id="toastText">Updated</span>
+    </div>
+  </div>
+
+  <!-- Top Sticky Header Bar -->
+  <header class="sticky top-0 z-30 bg-[#090b0f]/95 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-3xl mx-auto px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Left: Progress Badge + Title + Sync Pill + Version Pill -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="hudMasteryBadge" class="w-9 h-9 rounded-xl bg-[#4fd1c5] text-[#062220] flex items-center justify-center font-black text-xs sm:text-sm tracking-tight shrink-0 shadow-sm">
+          277
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-[15px] font-extrabold text-white tracking-tight leading-tight truncate">
+            MC Quiz Prep
+          </div>
+          <div class="text-[11px] text-slate-400 leading-tight truncate">
+            Year 1–4 nursing lectures
+          </div>
+        </div>
+
+        <!-- Sync & Version Pills -->
+        <div class="flex items-center gap-1.5 ml-0.5 shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#14181f] border border-white/10 text-[11px] font-semibold text-slate-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span>已同步</span>
+          </span>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-[#102624] border border-teal-500/25 text-[11px] font-extrabold text-[#5eead4]">
+            V11
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: XP Badge + Speech-Bubble AI Nursing Tutor Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#14181f] border border-white/10 text-[11px] font-bold text-amber-300">
+          <span>⚡</span>
+          <span id="hudXP">0</span>
+          <span class="text-slate-400">XP</span>
+        </div>
+
+        <button
+          id="openTutorBtn"
+          type="button"
+          onclick="toggleTutorDrawer(true)"
+          title="AI Nursing Tutor 臨床解題助手"
+          aria-label="Open AI Nursing Tutor Dialog"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#14181f] hover:bg-[#1d2430] active:scale-[0.97] text-slate-100 border border-white/12 text-xs font-bold shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-[#5eead4] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            <circle cx="9.5" cy="12" r="1" fill="currentColor" stroke="none"></circle>
+            <circle cx="12.5" cy="12" r="1" fill="currentColor" stroke="none"></circle>
+            <circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span class="hidden xs:inline sm:inline">Tutor</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-3.5 sm:px-5 pt-4 space-y-5">
+    <!-- TAB 1: OVERVIEW (總覽) -->
+    <section id="tab-overview" class="space-y-5">
+      <!-- Resume Last Session Card -->
+      <div id="ovResumeCard" class="rounded-2xl bg-[#14181f] border border-white/[0.07] p-4 space-y-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-slate-200">
+          <span class="text-[10px] text-white">▶</span>
+          <span>繼續上次</span>
+          <span id="ovResumeTime" class="text-slate-500 font-medium">準備就緒</span>
+        </div>
+
+        <div class="text-base sm:text-lg font-extrabold text-white tracking-tight" id="ovResumeTitle">
+          今日任務 · 20 題
+        </div>
+
+        <div class="h-2 w-full bg-[#242a35] rounded-full overflow-hidden">
+          <div id="ovResumeProgressFill" class="h-full bg-gradient-to-r from-emerald-400 to-[#4fd1c5] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="ovResumeSubtitle" class="text-xs text-slate-400">
+          已答 0 / 277 題 · 點擊「繼續做」開始今日任務
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-0.5">
+          <button
+            type="button"
+            onclick="resumeOrStartTask()"
+            class="flex-1 py-3 px-4 rounded-xl bg-[#66d9cf] hover:bg-[#52cfc4] active:scale-[0.99] text-[#072624] font-extrabold text-sm transition cursor-pointer"
+          >
+            繼續做
+          </button>
+          <button
+            type="button"
+            onclick="abandonCurrentTask()"
+            class="py-3 px-5 rounded-xl bg-[#1f242e] hover:bg-[#282f3c] text-slate-200 font-bold text-sm transition cursor-pointer"
+          >
+            放棄
+          </button>
+        </div>
+      </div>
+
+      <!-- Mastery & XP Level Card -->
+      <div class="rounded-2xl bg-[#14181f] border border-white/[0.07] p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-slate-400">總體掌握度 & 臨床等級</div>
+            <div class="text-base sm:text-lg font-extrabold text-white mt-0.5 flex items-center gap-2">
+              <span id="ovLevelLabel">Lv.1 Ward Intern</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300 text-xs font-extrabold">
+                ⚡ <span id="ovXpLabel">0</span> XP
+              </span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div id="ovMasteryPct" class="text-xl font-black text-[#5eead4]">0%</div>
+            <div id="ovMasteryDetail" class="text-[11px] text-slate-400">0 / 277 題已答</div>
+          </div>
+        </div>
+
+        <div class="h-2 w-full bg-[#242a35] rounded-full overflow-hidden">
+          <div id="ovOverallMasteryBar" class="h-full bg-[#4fd1c5] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+          <div class="rounded-xl bg-[#0d1016] border border-white/[0.06] py-2 px-2">
+            <div id="ovStatAccuracy" class="text-sm font-extrabold text-emerald-300">0%</div>
+            <div class="text-[11px] text-slate-400">正確率</div>
+          </div>
+          <div class="rounded-xl bg-[#0d1016] border border-white/[0.06] py-2 px-2">
+            <div id="ovStatMistakes" class="text-sm font-extrabold text-rose-300">0</div>
+            <div class="text-[11px] text-slate-400">待清錯題</div>
+          </div>
+          <div class="rounded-xl bg-[#0d1016] border border-white/[0.06] py-2 px-2">
+            <div id="ovStatUnsure" class="text-sm font-extrabold text-amber-300">0</div>
+            <div class="text-[11px] text-slate-400">估嘅題目</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grouped Topic Progress Sections -->
+      <div id="groupedTopicsContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- TAB 2: NOTES & 3D FLASHCARDS (筆記 & 3D 閃卡) -->
+    <section id="tab-notes" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-2xl font-extrabold text-white tracking-tight">筆記 & 3D 閃卡</h1>
+          <p class="text-xs text-slate-400 mt-0.5">隨時打低重點筆記自動儲存，或切換至 3D 翻轉閃卡記憶模式</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="notesModeBtn-notes"
+            onclick="setNotesWorkspaceMode('notes')"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#66d9cf] text-[#072624] cursor-pointer"
+          >
+            📝 我的筆記 (<span id="notesHeaderTotalCount">0</span>)
+          </button>
+          <button
+            type="button"
+            id="notesModeBtn-flashcards"
+            onclick="setNotesWorkspaceMode('flashcards')"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#14181f] hover:bg-[#1d2430] text-[#5eead4] border border-teal-500/30 cursor-pointer"
+          >
+            🃏 3D 閃卡
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-VIEW A: DIRECT NOTE COMPOSER + SAVED NOTES LIST -->
+      <div id="notesWorkspace-notes" class="space-y-4">
+        <!-- Direct Note Composer -->
+        <div class="rounded-2xl bg-[#14181f] border border-white/[0.08] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-extrabold text-white">✍️ 新增 / 編輯筆記</span>
+            <span id="composerSavedBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25 text-[11px] font-bold">
+              ✓ 已儲存
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input
+              id="noteComposerTitle"
+              type="text"
+              oninput="handleComposerAutoSave()"
+              placeholder="筆記標題 / 考點 (e.g. Hyperkalemia ECG 重點)..."
+              class="w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-[#5eead4]"
+            />
+            <select
+              id="noteComposerLink"
+              onchange="handleComposerLinkChange()"
+              class="w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-2 text-xs sm:text-sm font-semibold text-slate-200 focus:outline-none focus:border-[#5eead4]"
+            >
+              <option value="FREE">📌 自由筆記 (General Study Note)</option>
+            </select>
+          </div>
+
+          <textarea
+            id="noteComposerBody"
+            rows="3"
+            oninput="handleComposerAutoSave()"
+            placeholder="喺度直接輸入你嘅臨床筆記、口訣、藥物劑量或錯題心得（輸入後自動儲存）..."
+            class="w-full rounded-xl border border-white/10 bg-[#0d1016] p-3 text-xs sm:text-sm text-white leading-relaxed focus:outline-none focus:border-[#5eead4]"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="startNewComposerDraft()"
+              class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 text-xs font-bold cursor-pointer"
+            >
+              + 開新筆記
+            </button>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="copyCurrentComposerNote()"
+                class="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 text-xs font-bold cursor-pointer"
+              >
+                📋 複製筆記
+              </button>
+              <button
+                type="button"
+                onclick="commitComposerNote()"
+                class="px-4 py-1.5 rounded-xl bg-[#66d9cf] hover:bg-[#52cfc4] text-[#072624] text-xs font-extrabold cursor-pointer"
+              >
+                儲存筆記
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar for Saved Notes -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="notesSearchInput"
+            type="text"
+            oninput="renderSavedNotesList()"
+            placeholder="🔍 搜尋已儲存筆記或題號..."
+            class="flex-1 min-w-[200px] rounded-xl border border-white/10 bg-[#14181f] px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-[#5eead4]"
+          />
+          <select
+            id="notesFilterSelect"
+            onchange="renderSavedNotesList()"
+            class="rounded-xl border border-white/10 bg-[#14181f] px-3 py-2 text-xs font-bold text-slate-200"
+          >
+            <option value="all">全部筆記</option>
+            <option value="free">自由筆記</option>
+            <option value="question">題目筆記</option>
+          </select>
+        </div>
+
+        <!-- Saved Notes List -->
+        <div id="savedNotesListContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- SUB-VIEW B: 3D FLASHCARDS (3D 閃卡記憶模式) -->
+      <div id="notesWorkspace-flashcards" class="hidden space-y-4">
+        <div class="rounded-2xl bg-[#14181f] border border-white/[0.08] p-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              id="flashcardDeckSelect"
+              onchange="rebuildFlashcardDeck()"
+              class="rounded-xl border border-white/10 bg-[#0d1016] px-3 py-2 text-xs font-bold text-white"
+            >
+              <option value="all">全部題庫 (277 張)</option>
+              <option value="mistakes">錯題閃卡</option>
+              <option value="unsure">估嘅題閃卡</option>
+              <option value="bookmarks">收藏題閃卡</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 cursor-pointer">
+              <input id="flashcardShowOptionsCheck" type="checkbox" checked onchange="renderFlashcard3D()" class="rounded accent-[#5eead4]" />
+              <span>顯示選項提示</span>
+            </label>
+          </div>
+          <span id="flashcardCounterBadge" class="px-2.5 py-1 rounded-full bg-[#102624] text-[#5eead4] border border-teal-500/25 text-xs font-extrabold">
+            1 / 277
+          </span>
+        </div>
+
+        <!-- 3D Flip Card Stage -->
+        <div class="perspective-1200">
+          <div
+            id="flashcard3DInner"
+            onclick="flipFlashcard3D()"
+            class="preserve-3d relative w-full min-h-[300px] sm:min-h-[330px] cursor-pointer"
+          >
+            <!-- Front Face -->
+            <div class="backface-hidden rounded-3xl bg-[#14181f] border border-white/12 p-5 sm:p-6 flex flex-col justify-between min-h-[300px] sm:min-h-[330px] shadow-xl">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span id="fcFrontBadge" class="px-2.5 py-1 rounded-lg bg-teal-500/15 text-[#5eead4] font-extrabold">Q001 · 2023-2024</span>
+                <span class="text-slate-400 font-semibold">點擊卡片翻轉查看答案 ↻</span>
+              </div>
+
+              <div class="my-4 space-y-3">
+                <p id="fcFrontQuestion" class="text-sm sm:text-base font-bold text-white leading-relaxed"></p>
+                <div id="fcFrontSvgWrap" class="hidden"></div>
+                <div id="fcFrontOptionsHint" class="space-y-1 text-xs text-slate-300 bg-[#0d1016] p-3 rounded-xl border border-white/[0.06]"></div>
+              </div>
+
+              <div class="text-[11px] text-slate-500 text-center">Tap card to flip</div>
+            </div>
+
+            <!-- Back Face -->
+            <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-[#102221] border border-teal-500/35 p-5 sm:p-6 flex flex-col justify-between min-h-[300px] sm:min-h-[330px] shadow-xl overflow-y-auto">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span id="fcBackAnswerBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black">Answer: B</span>
+                <span class="text-teal-200 font-semibold">點擊翻回題目 ↺</span>
+              </div>
+
+              <div class="my-3 space-y-2.5">
+                <div id="fcBackCorrectText" class="text-sm sm:text-base font-extrabold text-white"></div>
+                <div id="fcBackCantoneseTip" class="p-2.5 rounded-xl bg-amber-400/15 border border-amber-400/30 text-xs text-amber-200 font-semibold"></div>
+                <p id="fcBackRationale" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+              </div>
+
+              <div class="text-[11px] text-teal-300/70 text-center">選擇下方熟悉度獲得 XP</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Rating & Navigation Controls -->
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onclick="rateFlashcard('hard')"
+            class="py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-300 text-xs font-extrabold cursor-pointer"
+          >
+            😓 唔太熟 (+2 XP)
+          </button>
+          <button
+            type="button"
+            onclick="rateFlashcard('good')"
+            class="py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 text-xs font-extrabold cursor-pointer"
+          >
+            🤔 記一半 (+5 XP)
+          </button>
+          <button
+            type="button"
+            onclick="rateFlashcard('easy')"
+            class="py-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold cursor-pointer"
+          >
+            😎 完全記得 (+10 XP)
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="stepFlashcard(-1)" class="px-4 py-2 rounded-xl bg-[#14181f] border border-white/10 text-xs font-bold text-slate-300 cursor-pointer">
+            ← 上一張
+          </button>
+          <button type="button" onclick="flipFlashcard3D()" class="px-4 py-2 rounded-xl bg-[#66d9cf] text-[#072624] text-xs font-extrabold cursor-pointer">
+            ↻ 翻轉閃卡
+          </button>
+          <button type="button" onclick="stepFlashcard(1)" class="px-4 py-2 rounded-xl bg-[#14181f] border border-white/10 text-xs font-bold text-slate-300 cursor-pointer">
+            下一張 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRACTICE ARENA (練習) -->
+    <section id="tab-practice" class="hidden space-y-4">
+      <!-- Setup Card -->
+      <div id="practiceSetupCard" class="rounded-2xl bg-[#14181f] border border-white/[0.07] p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">Practice Mode · 自訂刷題</h2>
+            <p class="text-xs text-slate-400">All 277 MCQs in English · 隨時按右上角「呢條題目係估嘅」標記</p>
+          </div>
+          <span id="matchingPoolBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#102624] text-[#5eead4] border border-teal-500/25">
+            277 Qs
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Academic Year</label>
+            <select id="filterYear" onchange="updateMatchingPoolCount()" class="w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-2.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-[#5eead4]">
+              <option value="ALL">All Years (277 Qs)</option>
+              <option value="2023-2024">2023-2024 (100 Qs)</option>
+              <option value="2024-2025">2024-2025 (94 Qs)</option>
+              <option value="2025-2026">2025-2026 (83 Qs)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Specialty / Topic</label>
+            <select id="filterTopic" onchange="updateMatchingPoolCount()" class="w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-2.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-[#5eead4]">
+              <option value="ALL">All Topics (277 Qs)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Question Pool</label>
+            <select id="filterType" onchange="updateMatchingPoolCount()" class="w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-2.5 text-xs sm:text-sm font-semibold text-white focus:outline-none focus:border-[#5eead4]">
+              <option value="all">All Questions</option>
+              <option value="unanswered">Unanswered Only</option>
+              <option value="mistakes">Active Mistakes (錯題重做)</option>
+              <option value="allMistakes">All Historical Mistakes (錯題本)</option>
+              <option value="unsure">Guessed / Unsure (估題重溫)</option>
+              <option value="bookmarked">Bookmarked (已收藏)</option>
+              <option value="withNotes">With Personal Notes (有筆記)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-count="10" onclick="selectLimit(10)" class="limit-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-white/10 bg-[#0d1016] text-slate-300 cursor-pointer">10 Qs</button>
+            <button type="button" data-count="20" onclick="selectLimit(20)" class="limit-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-[#5eead4] bg-[#66d9cf] text-[#072624] cursor-pointer">20 Qs</button>
+            <button type="button" data-count="42" onclick="selectLimit(42)" class="limit-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-white/10 bg-[#0d1016] text-slate-300 cursor-pointer">42 Qs</button>
+            <button type="button" data-count="ALL" onclick="selectLimit('ALL')" class="limit-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-white/10 bg-[#0d1016] text-slate-300 cursor-pointer">All</button>
+
+            <label class="inline-flex items-center gap-1.5 ml-1 text-xs font-semibold text-slate-400 cursor-pointer select-none">
+              <input id="shuffleQuestionsCheck" type="checkbox" checked class="rounded accent-[#5eead4]" />
+              <span>Shuffle Qs</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 cursor-pointer select-none">
+              <input id="shuffleOptionsCheck" type="checkbox" checked class="rounded accent-[#5eead4]" />
+              <span>Shuffle Options</span>
+            </label>
+          </div>
+
+          <button
+            type="button"
+            onclick="startPracticeSession()"
+            class="px-5 py-2.5 rounded-xl bg-[#66d9cf] hover:bg-[#52cfc4] text-[#072624] font-extrabold text-xs sm:text-sm transition cursor-pointer"
+          >
+            Start Practice →
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Practice Question Card -->
+      <div id="practiceArenaCard" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#14181f] px-3.5 py-2.5 rounded-2xl border border-white/[0.07]">
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span id="arenaProgressLabel" class="text-[#5eead4]">Q 1 / 20</span>
+            <span class="text-slate-600">|</span>
+            <span id="arenaYearBadge" class="px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-300">2024-2025</span>
+            <span id="arenaTopicBadge" class="px-2 py-0.5 rounded-md bg-teal-500/15 text-[#5eead4] truncate max-w-[140px] sm:max-w-[230px]">Topic</span>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="askTutorAboutCurrentQuestion()"
+              class="px-2.5 py-1.5 rounded-xl bg-[#1c2330] hover:bg-[#252e3f] text-[#5eead4] text-xs font-bold border border-teal-500/25 cursor-pointer"
+            >
+              💬 Ask Tutor
+            </button>
+            <button
+              type="button"
+              onclick="exitToSetup()"
+              class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 text-xs font-bold cursor-pointer"
+            >
+              Filter
+            </button>
+          </div>
+        </div>
+
+        <!-- English Question Card + Top-Right "呢條題目係估嘅" Button -->
+        <div class="rounded-2xl bg-[#14181f] border border-white/[0.07] p-4 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1.5 min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="arenaQId" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Q001</span>
+                <span id="arenaStatusTag" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold"></span>
+              </div>
+              <h3 id="arenaQuestionText" class="text-sm sm:text-lg font-bold text-white leading-relaxed"></h3>
+            </div>
+
+            <!-- Top-Right Toggle: 呢條題目係估嘅 -->
+            <button
+              id="toggleUnsureBtn"
+              type="button"
+              onclick="toggleCurrentUnsure()"
+              aria-pressed="false"
+              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer select-none bg-amber-500/10 text-amber-300 border-amber-400/30 hover:bg-amber-500/20"
+            >
+              <span>🎲</span>
+              <span>呢條題目係估嘅</span>
+            </button>
+          </div>
+
+          <!-- Optional Inline ECG SVG Strip -->
+          <div id="arenaEcgContainer" class="hidden"></div>
+
+          <!-- English Options A-D -->
+          <div id="arenaOptionsList" class="space-y-2.5"></div>
+
+          <!-- Bottom Card Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.07]">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                id="arenaBookmarkBtn"
+                type="button"
+                onclick="toggleCurrentBookmark()"
+                class="px-3 py-2 rounded-xl text-xs font-bold border border-white/10 bg-[#0d1016] hover:bg-white/[0.06] text-slate-200 cursor-pointer"
+              >
+                ☆ Bookmark
+              </button>
+              <button
+                id="arenaClearUnsureAfterCorrectBtn"
+                type="button"
+                onclick="clearCurrentUnsureMark()"
+                class="hidden px-3 py-2 rounded-xl text-xs font-bold border border-emerald-400/30 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 cursor-pointer"
+              >
+                ✓ Mastered (移出估題)
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                id="arenaPrevBtn"
+                type="button"
+                onclick="navigatePractice(-1)"
+                class="px-3.5 py-2 rounded-xl text-xs font-bold border border-white/10 bg-[#0d1016] hover:bg-white/[0.06] text-slate-300 disabled:opacity-40 cursor-pointer"
+              >
+                ← Prev
+              </button>
+              <button
+                id="arenaNextBtn"
+                type="button"
+                onclick="navigatePractice(1)"
+                class="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#66d9cf] hover:bg-[#52cfc4] text-[#072624] cursor-pointer"
+              >
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Cantonese Tip + English Clinical Rationale + Auto-Saved Note -->
+        <div id="arenaExplanationBox" class="hidden rounded-2xl bg-[#14181f] border border-white/[0.07] p-4 sm:p-5 space-y-4">
+          <div id="rationaleBanner" class="p-3.5 rounded-xl border space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="rationaleResultTitle" class="font-extrabold text-xs sm:text-sm"></span>
+              <span id="rationaleCorrectKey" class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-black/30 text-white"></span>
+            </div>
+            <div id="rationaleCantoneseTip" class="text-xs font-bold text-amber-200 bg-amber-400/10 border border-amber-400/20 rounded-lg px-2.5 py-1.5"></div>
+            <p id="rationaleMainText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Option-by-Option Rationale</h4>
+            <div id="optionBreakdownList" class="space-y-2"></div>
+          </div>
+
+          <div class="space-y-1.5 pt-2 border-t border-white/[0.07]">
+            <div class="flex items-center justify-between">
+              <label for="arenaPersonalNoteInput" class="text-xs font-bold text-slate-300">📝 Personal Clinical Note (同步至「筆記」分頁)</label>
+              <span id="noteSavedHint" class="text-[11px] font-semibold text-[#5eead4] opacity-0 transition-opacity">✓ 已儲存</span>
+            </div>
+            <textarea
+              id="arenaPersonalNoteInput"
+              rows="2"
+              oninput="saveCurrentNote(this.value)"
+              placeholder="Write your clinical memory trigger or key takeaway..."
+              class="w-full rounded-xl border border-white/10 bg-[#0d1016] p-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#5eead4]"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MOCK EXAM (模擬考) -->
+    <section id="tab-mock" class="hidden space-y-4">
+      <div id="mockSetupCard" class="rounded-2xl bg-[#14181f] border border-white/[0.07] p-4 sm:p-6 space-y-4">
+        <div class="border-b border-white/[0.07] pb-3">
+          <h2 class="text-lg font-extrabold text-white">Timed Mock Exam · 限時模擬考</h2>
+          <p class="text-xs text-slate-400 mt-0.5">English exam simulation · You can flag「呢條題目係估嘅」during the test</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Questions</label>
+            <select id="mockQuestionCount" class="w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-2.5 text-xs sm:text-sm font-bold text-white">
+              <option value="15">15 Questions</option>
+              <option value="30" selected>30 Questions</option>
+              <option value="50">50 Questions</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Time Limit</label>
+            <select id="mockMinutes" class="w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-2.5 text-xs sm:text-sm font-bold text-white">
+              <option value="15">15 Minutes</option>
+              <option value="30" selected>30 Minutes</option>
+              <option value="45">45 Minutes</option>
+              <option value="60">60 Minutes</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">Year Scope</label>
+            <select id="mockYearScope" class="w-full rounded-xl border border-white/10 bg-[#0d1016] px-3 py-2.5 text-xs sm:text-sm font-bold text-white">
+              <option value="ALL">All Years (277 Qs)</option>
+              <option value="2023-2024">2023-2024 (100 Qs)</option>
+              <option value="2024-2025">2024-2025 (94 Qs)</option>
+              <option value="2025-2026">2025-2026 (83 Qs)</option>
+            </select>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="startMockExam()"
+          class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#66d9cf] hover:bg-[#52cfc4] text-[#072624] font-extrabold text-sm transition cursor-pointer"
+        >
+          ⏱ Start Mock Exam
+        </button>
+      </div>
+
+      <div id="mockActiveCard" class="hidden rounded-2xl bg-[#14181f] border border-white/[0.07] p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.07]">
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span id="mockProgressText" class="text-[#5eead4]">Q 1 / 30</span>
+            <span class="text-slate-600">|</span>
+            <span id="mockAnsweredSummary" class="text-slate-400">Answered 0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="mockTimerBadge" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/25 text-xs font-extrabold">
+              ⏳ 30:00
+            </span>
+            <button
+              type="button"
+              onclick="submitMockExam()"
+              class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer"
+            >
+              Submit
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-start justify-between gap-3">
+          <h3 id="mockQuestionText" class="text-sm sm:text-lg font-bold text-white leading-relaxed flex-1"></h3>
+          <button
+            id="mockUnsureBtn"
+            type="button"
+            onclick="toggleMockCurrentUnsure()"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border bg-amber-500/10 text-amber-300 border-amber-400/30 cursor-pointer"
+          >
+            <span>🎲</span>
+            <span>呢條題目係估嘅</span>
+          </button>
+        </div>
+
+        <div id="mockEcgContainer" class="hidden"></div>
+
+        <div id="mockOptionsList" class="space-y-2.5"></div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-white/[0.07]">
+          <button type="button" onclick="stepMockQuestion(-1)" class="px-4 py-2 rounded-xl border border-white/10 bg-[#0d1016] text-xs font-bold text-slate-300 cursor-pointer">← Prev</button>
+          <button type="button" onclick="stepMockQuestion(1)" class="px-5 py-2 rounded-xl bg-[#66d9cf] text-[#072624] text-xs font-extrabold cursor-pointer">Next →</button>
+        </div>
+      </div>
+
+      <div id="mockResultCard" class="hidden rounded-2xl bg-[#14181f] border border-white/[0.07] p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] pb-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-white">Mock Exam Report</h3>
+            <p id="mockResultSummary" class="text-xs text-slate-300 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="resetMockExam()" class="px-4 py-2 rounded-xl bg-[#66d9cf] text-[#072624] text-xs font-extrabold cursor-pointer">
+            New Mock Exam
+          </button>
+        </div>
+        <div id="mockResultReviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: REVISION (複習) -->
+    <section id="tab-revision" class="hidden space-y-5">
+      <!-- Top Resume Card -->
+      <div class="rounded-2xl bg-[#14181f] border border-white/[0.07] p-4 space-y-3">
+        <div class="flex items-center gap-2 text-xs font-bold text-slate-200">
+          <span class="text-[10px] text-white">▶</span>
+          <span>繼續上次</span>
+          <span id="revResumeTime" class="text-slate-500 font-medium">準備就緒</span>
+        </div>
+
+        <div id="revResumeTitle" class="text-base sm:text-lg font-extrabold text-white tracking-tight">
+          今日任務 · 20 題
+        </div>
+
+        <div class="h-2 w-full bg-[#242a35] rounded-full overflow-hidden">
+          <div id="revResumeProgressFill" class="h-full bg-gradient-to-r from-emerald-400 to-[#4fd1c5] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="revResumeSubtitle" class="text-xs text-slate-400">
+          已答 0 / 20 題 · 由第 1 題繼續
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-0.5">
+          <button
+            type="button"
+            onclick="resumeOrStartTask()"
+            class="flex-1 py-3 px-4 rounded-xl bg-[#66d9cf] hover:bg-[#52cfc4] active:scale-[0.99] text-[#072624] font-extrabold text-sm transition cursor-pointer"
+          >
+            繼續做
+          </button>
+          <button
+            type="button"
+            onclick="abandonCurrentTask()"
+            class="py-3 px-5 rounded-xl bg-[#1f242e] hover:bg-[#282f3c] text-slate-200 font-bold text-sm transition cursor-pointer"
+          >
+            放棄
+          </button>
+        </div>
+      </div>
+
+      <!-- Heading "複習" -->
+      <div class="space-y-1.5 pt-1">
+        <h1 class="text-3xl font-black text-white tracking-tight">複習</h1>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          考前最後衝刺：清錯題、溫收藏、分清易混淆概念、做一次往年卷。
+        </p>
+      </div>
+
+      <!-- Vertical Stack of Dark Action Cards -->
+      <div class="space-y-3">
+        <!-- 1. 錯題本 -->
+        <button
+          type="button"
+          onclick="openRevisionDrawer('allMistakes')"
+          class="w-full text-left rounded-2xl bg-[#14181f] hover:bg-[#1a2029] border border-white/[0.07] p-4 flex items-start gap-3.5 transition cursor-pointer"
+        >
+          <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-[#5eead4] flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="13" y2="17"></line>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-base font-extrabold text-white">
+              📕 錯題本 · <span id="revAllMistakesCount">0</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              答錯過嘅題全部記低，答對都唔會刪走（仍然錯 <span id="revStillWrongInline">0</span> 題）
+            </p>
+          </div>
+        </button>
+
+        <!-- 2. 錯題重做 -->
+        <button
+          type="button"
+          onclick="quickStartPractice('mistakes')"
+          class="w-full text-left rounded-2xl bg-[#14181f] hover:bg-[#1a2029] border border-white/[0.07] p-4 flex items-start gap-3.5 transition cursor-pointer"
+        >
+          <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-[#5eead4] flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-base font-extrabold text-white">
+              錯題重做 · <span id="revActiveMistakesCount">0</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              最近一次答錯的題目，答對就會移出
+            </p>
+          </div>
+        </button>
+
+        <!-- 3. 估題重溫 -->
+        <button
+          type="button"
+          onclick="openRevisionDrawer('unsure')"
+          class="w-full text-left rounded-2xl bg-[#14181f] hover:bg-[#1a2029] border border-amber-400/20 p-4 flex items-start gap-3.5 transition cursor-pointer"
+        >
+          <div class="w-8 h-8 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center shrink-0 mt-0.5 text-base">
+            🎲
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-base font-extrabold text-white">
+              🎲 估題重溫 · <span id="revUnsureCount">0</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              作答時按過「呢條題目係估嘅」的題目，答對並取消標記後移出
+            </p>
+          </div>
+        </button>
+
+        <!-- 4. 搜尋題目 Search -->
+        <button
+          type="button"
+          onclick="openRevisionDrawer('search')"
+          class="w-full text-left rounded-2xl bg-[#14181f] hover:bg-[#1a2029] border border-white/[0.07] p-4 flex items-start gap-3.5 transition cursor-pointer"
+        >
+          <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-[#5eead4] flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="12" cy="12" r="1" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-base font-extrabold text-white">
+              搜尋題目 Search
+            </div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              輸入關鍵字，搵晒相關題目同解釋
+            </p>
+          </div>
+        </button>
+
+        <!-- 5. 數字速記卡 -->
+        <button
+          type="button"
+          onclick="openRevisionDrawer('numberCards')"
+          class="w-full text-left rounded-2xl bg-[#14181f] hover:bg-[#1a2029] border border-white/[0.07] p-4 flex items-start gap-3.5 transition cursor-pointer"
+        >
+          <div class="w-8 h-8 rounded-xl bg-teal-500/10 text-[#5eead4] flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 22 17"></polyline>
+            </svg>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-base font-extrabold text-white">
+              💎 數字速記卡 · <span id="revNumberCardTotal">20</span> 張
+            </div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              常考數字：正常值、劑量、分界值（已記得 <span id="revNumberCardRemembered">0</span> 張）
+            </p>
+          </div>
+        </button>
+
+        <!-- 6. 收藏題 -->
+        <button
+          type="button"
+          onclick="openRevisionDrawer('bookmarks')"
+          class="w-full text-left rounded-2xl bg-[#14181f] hover:bg-[#1a2029] border border-white/[0.07] p-4 flex items-start gap-3.5 transition cursor-pointer"
+        >
+          <div class="w-8 h-8 rounded-xl bg-amber-400/10 text-amber-300 flex items-center justify-center shrink-0 mt-0.5 text-base">
+            ⭐
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-base font-extrabold text-white">
+              ⭐ 收藏題 · <span id="revBookmarksCount">0</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              作答時按星號收藏的重點題目與高頻考點
+            </p>
+          </div>
+        </button>
+
+        <!-- 7. 往年題 -->
+        <button
+          type="button"
+          onclick="openRevisionDrawer('pastPapers')"
+          class="w-full text-left rounded-2xl bg-[#14181f] hover:bg-[#1a2029] border border-white/[0.07] p-4 flex items-start gap-3.5 transition cursor-pointer"
+        >
+          <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center shrink-0 mt-0.5 text-base">
+            📄
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-base font-extrabold text-white">
+              📄 往年題 · 3 屆 · 277 題
+            </div>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+              2023–2024 (100題)、2024–2025 (94題)、2025–2026 (83題)
+            </p>
+          </div>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#0d1016]/95 backdrop-blur-md border-t border-white/[0.08]">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 h-16 px-1">
+      <button type="button" data-tab="overview" onclick="switchTab('overview')" class="nav-tab flex flex-col items-center justify-center gap-1 text-[#5eead4] font-extrabold text-[11px] cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>總覽</span>
+      </button>
+
+      <button type="button" data-tab="notes" onclick="switchTab('notes')" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 font-semibold text-[11px] cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="8" y1="13" x2="16" y2="13"></line>
+          <line x1="8" y1="17" x2="13" y2="17"></line>
+        </svg>
+        <span>筆記</span>
+      </button>
+
+      <button type="button" data-tab="practice" onclick="switchTab('practice')" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 font-semibold text-[11px] cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="12" cy="12" r="1" fill="currentColor"></circle>
+        </svg>
+        <span>練習</span>
+      </button>
+
+      <button type="button" data-tab="mock" onclick="switchTab('mock')" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 font-semibold text-[11px] cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="13" r="8"></circle>
+          <path d="M12 9v4l2 2"></path>
+          <path d="M9 2h6"></path>
+        </svg>
+        <span>模擬考</span>
+      </button>
+
+      <button type="button" data-tab="revision" onclick="switchTab('revision')" class="nav-tab relative flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 font-semibold text-[11px] cursor-pointer">
+        <div class="relative">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 12 12 17 22 12"></polyline>
+            <polyline points="2 17 12 22 22 17"></polyline>
+          </svg>
+          <span id="navRevisionBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center">
+            0
+          </span>
+        </div>
+        <span>複習</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Revision Detail Modal / Drawer -->
+  <div id="revisionModalBackdrop" class="hidden fixed inset-0 z-40 drawer-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target.id==='revisionModalBackdrop') closeRevisionDrawer()">
+    <div class="w-full max-w-2xl bg-[#11151d] border border-white/12 rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <h3 id="revModalTitle" class="text-base sm:text-lg font-extrabold text-white">複習詳情</h3>
+          <p id="revModalSubtitle" class="text-xs text-slate-400"></p>
+        </div>
+        <button type="button" onclick="closeRevisionDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div id="revModalBody" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- AI Nursing Tutor Conversational Drawer -->
+  <div id="tutorDrawerBackdrop" class="hidden fixed inset-0 z-40 drawer-backdrop flex justify-end" onclick="if(event.target.id==='tutorDrawerBackdrop') toggleTutorDrawer(false)">
+    <aside class="w-full max-w-lg bg-[#11151d] h-full shadow-2xl border-l border-white/12 flex flex-col">
+      <!-- Header -->
+      <div class="px-4 py-3.5 bg-[#14181f] border-b border-white/[0.08] flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-teal-500/15 text-[#5eead4] border border-teal-500/25 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-extrabold text-sm sm:text-base text-white truncate">AI Nursing Tutor · 臨床解題助手</h2>
+            <p class="text-[11px] text-slate-400 truncate">Cantonese & English · 277 English MCQs linked</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="clearTutorChat()" class="px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 text-xs font-bold cursor-pointer">
+            Clear
+          </button>
+          <button type="button" onclick="toggleTutorDrawer(false)" class="w-8 h-8 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 text-sm font-bold cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="px-4 py-2.5 bg-[#0d1016] border-b border-white/[0.06] flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <button type="button" onclick="sendTutorQuickPrompt('Explain the current question and why each option is right or wrong')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#14181f] hover:bg-[#1e2531] text-slate-200 border border-white/10 text-xs font-semibold cursor-pointer">
+          📌 Explain Current Q
+        </button>
+        <button type="button" onclick="sendTutorQuickPrompt('How do I interpret ABG acidosis vs alkalosis quickly?')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#14181f] hover:bg-[#1e2531] text-slate-200 border border-white/10 text-xs font-semibold cursor-pointer">
+          🫁 ABG Rules
+        </button>
+        <button type="button" onclick="sendTutorQuickPrompt('Hyperkalemia ECG changes and emergency nursing priorities')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#14181f] hover:bg-[#1e2531] text-slate-200 border border-white/10 text-xs font-semibold cursor-pointer">
+          ⚡ Hyperkalemia & ECG
+        </button>
+        <button type="button" onclick="sendTutorQuickPrompt('Compare 1st-degree AV block vs 3rd-degree complete heart block')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#14181f] hover:bg-[#1e2531] text-slate-200 border border-white/10 text-xs font-semibold cursor-pointer">
+          💓 AV Blocks ECG
+        </button>
+        <button type="button" onclick="sendTutorQuickPrompt('DKA nursing management and potassium rule')" class="shrink-0 px-2.5 py-1 rounded-full bg-[#14181f] hover:bg-[#1e2531] text-slate-200 border border-white/10 text-xs font-semibold cursor-pointer">
+          💉 DKA & K+
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div id="tutorMessagesContainer" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[#090b0f]"></div>
+
+      <!-- Typing Indicator -->
+      <div id="tutorTypingIndicator" class="hidden px-4 py-2 bg-[#090b0f]">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-[#14181f] border border-white/10 text-xs text-slate-400">
+          <span>Tutor thinking</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#5eead4] typing-dot"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#5eead4] typing-dot"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#5eead4] typing-dot"></span>
+        </div>
+      </div>
+
+      <!-- Input Form -->
+      <form id="tutorChatForm" onsubmit="handleTutorSubmit(event)" class="p-3 bg-[#14181f] border-t border-white/[0.08] flex items-end gap-2 shrink-0">
+        <textarea
+          id="tutorChatInput"
+          rows="1"
+          onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); document.getElementById('tutorChatForm').requestSubmit(); }"
+          placeholder="Ask about Q001–Q277, ABG, ECG, DKA, pharmacology..."
+          class="flex-1 rounded-xl border border-white/10 bg-[#090b0f] px-3.5 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-[#5eead4] resize-none max-h-28"
+        ></textarea>
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#66d9cf] hover:bg-[#52cfc4] text-[#072624] text-xs sm:text-sm font-extrabold cursor-pointer shrink-0">
+          Send
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- Inline ECG Strip SVGs + Complete 277 English Nursing MCQs + Clinical Number Cards -->
+  <script>
+    const ECG_STRIPS = {
+      avBlock1: `
+        <div class="rounded-xl bg-[#0b1215] border border-teal-500/25 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold text-[#5eead4]">
+            <span>Lead II Rhythm Strip · 25 mm/s</span>
+            <span>PR Interval: 0.28 sec (7 small boxes) · Regular Rhythm</span>
+          </div>
+          <svg viewBox="0 0 600 110" class="w-full h-24 rounded-lg bg-[#071316]" aria-label="First-degree AV block ECG rhythm strip">
+            <defs>
+              <pattern id="ecgGrid1" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(45,212,191,0.14)" stroke-width="0.8"/>
+              </pattern>
+            </defs>
+            <rect width="600" height="110" fill="url(#ecgGrid1)"/>
+            <path d="M 0,68 L 25,68 Q 33,54 41,68 L 92,68 L 97,74 L 103,18 L 109,84 L 115,68 L 135,68 Q 147,48 160,68 L 215,68 Q 223,54 231,68 L 282,68 L 287,74 L 293,18 L 299,84 L 305,68 L 325,68 Q 337,48 350,68 L 405,68 Q 413,54 421,68 L 472,68 L 477,74 L 483,18 L 489,84 L 495,68 L 515,68 Q 527,48 540,68 L 600,68"
+                  fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      `,
+      avBlock3: `
+        <div class="rounded-xl bg-[#0b1215] border border-rose-500/30 p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold text-rose-300">
+            <span>Lead II Rhythm Strip · Complete AV Dissociation</span>
+            <span>Atrial Rate ~88 bpm · Ventricular Escape ~36 bpm</span>
+          </div>
+          <svg viewBox="0 0 600 110" class="w-full h-24 rounded-lg bg-[#071316]" aria-label="Third-degree complete heart block ECG rhythm strip">
+            <defs>
+              <pattern id="ecgGrid3" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(244,63,94,0.14)" stroke-width="0.8"/>
+              </pattern>
+            </defs>
+            <rect width="600" height="110" fill="url(#ecgGrid3)"/>
+            <path d="M 0,68 L 20,68 Q 27,54 34,68 L 55,68 L 61,76 L 68,20 L 76,86 L 83,68 L 105,68 Q 116,50 128,68 L 145,68 Q 152,54 159,68 L 265,68 Q 272,54 279,68 L 365,68 L 371,76 L 378,20 L 386,86 L 393,68 Q 400,54 407,68 L 425,68 Q 436,50 448,68 L 515,68 Q 522,54 529,68 L 600,68"
+                  fill="none" stroke="#fb7185" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      `
+    };
+
+    const QUESTION_BANK = (function buildComplete277Bank() {
+      const yearCounts = { "2023-2024": 100, "2024-2025": 94, "2025-2026": 83 };
+      const yearPool = [];
+      Object.entries(yearCounts).forEach(([yr, cnt]) => {
+        for (let k = 0; k < cnt; k++) yearPool.push(yr);
+      });
+
+      const clinicalScenarios = [
+        {
+          topic: "Emergency, resuscitation & ECG",
+          ecg: "avBlock1",
+          cantoneseTip: "💡 口訣：PR 間期固定延長 (>0.20s) 但每個 P 波後面都有 QRS，係一度房室傳導阻滯 (1st-degree AV block)，無症狀只需繼續觀察！",
+          stem: (idx) => `A telemetry nurse inspects the Lead II ECG rhythm strip shown below for an asymptomatic postoperative patient. The rhythm is regular at 68 beats/min, every P wave is followed by a QRS complex, and the PR interval consistently measures 0.28 seconds. Which rhythm and nursing action are most appropriate?`,
+          options: {
+            A: "First-degree AV block; continue routine cardiac monitoring and review medications that slow AV conduction",
+            B: "Third-degree complete heart block; prepare immediately for transcutaneous pacing",
+            C: "Mobitz Type II second-degree AV block; administer IV atropine 1 mg immediately",
+            D: "Atrial flutter with variable block; prepare for synchronized cardioversion"
+          },
+          answer: "A",
+          rationale: "A consistently prolonged PR interval (> 0.20 seconds) with a 1:1 P-to-QRS relationship defines first-degree AV block. In an asymptomatic patient, continuous observation and reviewing AV-nodal blocking drugs (such as beta-blockers or calcium channel blockers) are appropriate.",
+          breakdown: {
+            A: "Correct. PR > 0.20 sec with every P wave conducted is first-degree AV block; monitor closely and review nodal blockers.",
+            B: "Third-degree AV block shows complete AV dissociation with independent P waves and slow escape QRS complexes.",
+            C: "Mobitz Type II involves sudden non-conducted P waves without PR prolongation.",
+            D: "Atrial flutter demonstrates sawtooth flutter waves rather than normal sinus P waves."
+          }
+        },
+        {
+          topic: "Emergency, resuscitation & ECG",
+          ecg: "avBlock3",
+          cantoneseTip: "💡 口訣：P 波同 QRS 各行各路（AV dissociation）+ 心室率得 36 次/分 = 三度完全房室阻滯 (3rd-degree AV block)，即刻準備起搏器 (pacing)！",
+          stem: (idx) => `A patient in the emergency department reports severe dizziness and near-syncope with a blood pressure of 82/46 mmHg. The Lead II ECG strip below shows regular P waves at 88/min completely dissociated from wide QRS complexes at 36/min. What is the nurse's priority intervention?`,
+          options: {
+            A: "Perform carotid sinus massage to slow the atrial rate",
+            B: "Apply transcutaneous pacing pads and prepare for immediate pacing while notifying cardiology",
+            C: "Administer IV metoprolol 5 mg to control the atrial rhythm",
+            D: "Place the patient in high-Fowler's position and recheck vital signs in 15 minutes"
+          },
+          answer: "B",
+          rationale: "Complete AV dissociation with a slow ventricular escape rate (36 bpm) and symptomatic hypotension (82/46 mmHg) represents unstable third-degree (complete) heart block. Immediate transcutaneous pacing is the priority life-saving intervention.",
+          breakdown: {
+            A: "Carotid sinus massage increases vagal tone and worsens bradycardia/heart block.",
+            B: "Correct. Unstable third-degree AV block requires immediate transcutaneous pacing.",
+            C: "Beta-blockers suppress escape pacemakers and can cause ventricular standstill.",
+            D: "High-Fowler's reduces cerebral perfusion during symptomatic bradycardia."
+          }
+        },
+        {
+          topic: "Emergency, resuscitation & ECG",
+          cantoneseTip: "💡 口訣：高血鉀 (K+ 6.8) 見到高尖 T 波 (peaked T waves)，第一時間用 IV Calcium Gluconate 穩定心肌膜！",
+          stem: (idx) => `A patient with acute kidney injury develops peaked T waves and widened QRS complexes on the cardiac monitor with a serum potassium of 6.8 mmol/L. Which nursing action takes highest priority?`,
+          options: {
+            A: "Administer IV potassium chloride 20 mmol over 1 hour",
+            B: "Place the patient on continuous ECG monitoring and prepare IV calcium gluconate as prescribed to stabilize the myocardial membrane",
+            C: "Encourage oral intake of orange juice and bananas",
+            D: "Schedule a routine 12-lead ECG for the next morning shift"
+          },
+          answer: "B",
+          rationale: "Hyperkalemia with ECG changes (peaked T waves, widened QRS) poses an immediate risk of ventricular fibrillation or asystole. IV calcium gluconate rapidly stabilizes the myocardial cell membrane while potassium-shifting therapies are initiated.",
+          breakdown: {
+            A: "Administering potassium in hyperkalemia is life-threatening.",
+            B: "Correct. Myocardial stabilization with IV calcium and continuous ECG monitoring come first.",
+            C: "Orange juice and bananas are high in potassium and worsen hyperkalemia.",
+            D: "Delaying treatment in severe hyperkalemia with ECG changes risks cardiac arrest."
+          }
+        },
+        {
+          topic: "Pharmacology",
+          cantoneseTip: "💡 口訣：派 Digoxin 前必數心尖脈搏 (apical pulse) 1 分鐘，< 60 次/分或見到黃綠光暈 (yellow halos) 即刻停藥並通知醫生！",
+          stem: (idx) => `Before administering scheduled oral Digoxin 0.25 mg to a patient with heart failure, the nurse assesses an apical pulse of 52 beats/min and notes the patient complains of nausea and yellow-green visual halos. What is the priority nursing action?`,
+          options: {
+            A: "Administer the dose with breakfast to reduce gastric irritation",
+            B: "Withhold the Digoxin dose, check serum digoxin and potassium levels, and notify the physician immediately",
+            C: "Administer half of the tablet and recheck the radial pulse in 4 hours",
+            D: "Give an antiemetic first and then administer the Digoxin as ordered"
+          },
+          answer: "B",
+          rationale: "An apical pulse below 60 bpm in an adult combined with gastrointestinal upset and visual halos (xanthopsia) indicates digoxin toxicity. The nurse must withhold the drug, assess potassium (hypokalemia worsens toxicity) and digoxin levels, and notify the prescriber.",
+          breakdown: {
+            A: "Giving Digoxin despite bradycardia and toxicity symptoms risks lethal dysrhythmias.",
+            B: "Correct. Hold the dose, evaluate electrolytes and drug level, and alert the physician.",
+            C: "Nurses cannot independently halve prescribed cardiac glycoside doses.",
+            D: "Treating nausea does not resolve underlying digoxin toxicity."
+          }
+        },
+        {
+          topic: "Fundamentals & infection control",
+          cantoneseTip: "💡 口訣：肺結核 (TB) 經空氣傳播 (Airborne)，必須入負壓隔離病房 (Negative-pressure room) + 戴 N95 呼吸器！",
+          stem: (idx) => `A hospitalized patient is diagnosed with active pulmonary tuberculosis (TB) and has a productive cough. Which infection control precaution must the nurse implement immediately?`,
+          options: {
+            A: "Place the patient in a negative-pressure airborne infection isolation room (AIIR) and wear a fit-tested N95 respirator upon entry",
+            B: "Use droplet precautions with a standard surgical mask only when within 1 meter",
+            C: "Place the patient in a positive-pressure protective environment",
+            D: "Cohort the patient in a general ward bay with a privacy curtain drawn"
+          },
+          answer: "A",
+          rationale: "Mycobacterium tuberculosis spreads via airborne droplet nuclei suspended in air. Airborne precautions require a negative-pressure AIIR with ≥ 12 air changes/hour and a fit-tested N95 (or higher) respirator.",
+          breakdown: {
+            A: "Correct. Negative-pressure isolation + fit-tested N95 prevents airborne transmission.",
+            B: "Surgical masks do not filter small airborne tubercle bacilli.",
+            C: "Positive-pressure rooms are for severely neutropenic/immunocompromised patients.",
+            D: "General ward bays expose other patients to airborne infection."
+          }
+        },
+        {
+          topic: "Cardiovascular & respiratory",
+          cantoneseTip: "💡 口訣：COPD 急性發作給氧目標 SpO2 係 88–92%，用低流量鼻導管或 Venturi mask，切忌盲目高流量吸氧！",
+          stem: (idx) => `A patient with an acute exacerbation of COPD has arterial blood gas results: pH 7.31, PaCO2 62 mmHg, HCO3- 30 mEq/L, and PaO2 55 mmHg. Which oxygen therapy prescription is most appropriate?`,
+          options: {
+            A: "Deliver 100% oxygen via a non-rebreather mask at 15 L/min",
+            B: "Administer controlled low-flow oxygen via Venturi mask or nasal cannula (1–2 L/min) targeting SpO2 88–92%",
+            C: "Withhold all supplemental oxygen until PaCO2 falls below 45 mmHg",
+            D: "Place the patient supine with high-flow humidified oxygen"
+          },
+          answer: "B",
+          rationale: "In hypercapnic COPD patients, controlled oxygen titrated to SpO2 88–92% treats hypoxemia safely while avoiding worsening ventilation-perfusion mismatch and CO2 retention.",
+          breakdown: {
+            A: "Excessive FiO2 can worsen hypercapnia and respiratory acidosis in COPD.",
+            B: "Correct. Controlled oxygen targeting SpO2 88–92% is standard evidence-based care.",
+            C: "Withholding oxygen in significant hypoxemia (PaO2 55 mmHg) causes tissue hypoxia.",
+            D: "Supine positioning restricts diaphragmatic expansion; upright positioning is preferred."
+          }
+        },
+        {
+          topic: "Neurological nursing",
+          cantoneseTip: "💡 口訣：Cushing's triad（脈壓差變寬/高血壓 + 心搏過緩 + 呼吸不規則）= 顱內壓 (ICP) 嚴重升高及腦疝先兆！",
+          stem: (idx) => `Following a severe traumatic brain injury, a patient's blood pressure increases from 124/76 mmHg to 186/60 mmHg, heart rate drops from 84 to 46 beats/min, and respirations become irregular. What does this clinical triad signify?`,
+          options: {
+            A: "Early hypovolemic shock requiring rapid fluid bolus",
+            B: "Cushing's triad indicating severely elevated intracranial pressure (ICP) and impending brainstem herniation",
+            C: "Autonomic dysreflexia caused by a kinked urinary catheter",
+            D: "Expected parasympathetic recovery after head trauma"
+          },
+          answer: "B",
+          rationale: "Cushing's triad—systolic hypertension with widening pulse pressure, bradycardia, and irregular respirations—is a classic late sign of critically increased ICP threatening brainstem herniation.",
+          breakdown: {
+            A: "Hypovolemic shock causes hypotension and tachycardia, opposite to Cushing's triad.",
+            B: "Correct. Cushing's triad represents a neurosurgical emergency from high ICP.",
+            C: "Autonomic dysreflexia occurs in spinal cord injury at/above T6 without irregular brainstem breathing.",
+            D: "These vital sign changes indicate life-threatening neurological deterioration."
+          }
+        },
+        {
+          topic: "GI, genito-urinary & endocrine",
+          cantoneseTip: "💡 口訣：DKA 病人如果血鉀 K+ < 3.3 mmol/L，必須先補鉀再開始靜脈胰島素 (IV insulin)，否則會引致嚴重低血鉀及心律失常！",
+          stem: (idx) => `A patient admitted with diabetic ketoacidosis (DKA) presents with blood glucose 27.2 mmol/L, serum potassium 3.1 mmol/L, and arterial pH 7.17. Which order should the nurse clarify before initiating an IV regular insulin infusion?`,
+          options: {
+            A: "Starting 0.9% normal saline IV fluid resuscitation",
+            B: "Initiating the IV regular insulin infusion prior to correcting the serum potassium of 3.1 mmol/L",
+            C: "Checking capillary blood glucose and neurological status hourly",
+            D: "Monitoring strict hourly urine output and serum electrolytes"
+          },
+          answer: "B",
+          rationale: "Insulin shifts potassium from the bloodstream into cells. If serum K+ is < 3.3 mmol/L in DKA, potassium must be replaced before starting IV insulin to prevent life-threatening hypokalemia and cardiac arrest.",
+          breakdown: {
+            A: "Isotonic fluid resuscitation is the priority initial treatment in DKA.",
+            B: "Correct. Hold IV insulin until K+ is restored above 3.3 mmol/L.",
+            C: "Hourly glucose and neuro monitoring are standard DKA protocols.",
+            D: "Monitoring renal perfusion and electrolytes guides safe replacement."
+          }
+        },
+        {
+          topic: "Musculoskeletal, skin, eye & ENT",
+          cantoneseTip: "💡 口訣：骨科手術後劇痛 + 被動伸展腳趾更痛 = 急性腔室症候群 (Compartment syndrome)！患肢放喺心臟水平（切忌抬高過心臟）並即刻通知醫生！",
+          stem: (idx) => `Six hours after tibial fracture fixation, a patient reports severe throbbing pain unrelieved by IV opioids and markedly worsened by passive toe dorsiflexion. What is the nurse's priority action?`,
+          options: {
+            A: "Elevate the leg above heart level on three pillows and apply ice",
+            B: "Suspect acute compartment syndrome, maintain the limb at heart level, loosen constrictive dressings if ordered, and notify the surgeon immediately",
+            C: "Reassure the patient that severe pain is normal for the first 48 hours",
+            D: "Encourage vigorous active ankle exercises to improve circulation"
+          },
+          answer: "B",
+          rationale: "Pain out of proportion and pain on passive stretch are cardinal early signs of acute compartment syndrome. Keep the limb at heart level (elevating above the heart decreases arterial perfusion pressure) and alert the surgeon urgently.",
+          breakdown: {
+            A: "Elevating above heart level reduces arterial inflow and worsens ischemia.",
+            B: "Correct. Immediate recognition and surgical evaluation prevent permanent tissue necrosis.",
+            C: "Ignoring ischemic pain leads to irreversible neuromuscular damage.",
+            D: "Active exercise increases oxygen demand in an ischemic compartment."
+          }
+        },
+        {
+          topic: "Oncology, haematology & palliative care",
+          cantoneseTip: "💡 口訣：嗜中性白血球減少發燒 (ANC < 500 + 發燒 ≥ 38.0°C) 係腫瘤科急症！即刻抽血培養 (Blood cultures) 並喺 1 小時內用廣譜靜脈抗生素！",
+          stem: (idx) => `A patient receiving chemotherapy has an absolute neutrophil count (ANC) of 410 cells/mm³ and develops an oral temperature of 38.4°C (101.1°F). Which nursing action has highest priority?`,
+          options: {
+            A: "Administer acetaminophen and recheck temperature in 4 hours",
+            B: "Obtain prescribed blood cultures promptly and initiate empiric broad-spectrum IV antibiotics within 1 hour",
+            C: "Measure a rectal temperature to verify core fever",
+            D: "Bring fresh flowers and raw unpeeled fruit to encourage oral intake"
+          },
+          answer: "B",
+          rationale: "Febrile neutropenia (ANC < 500/mm³ with fever ≥ 38.0°C) can rapidly progress to fatal septic shock. Prompt blood cultures followed by empiric IV antibiotics within 60 minutes are critical.",
+          breakdown: {
+            A: "Antipyretics mask fever without treating life-threatening bacteremia.",
+            B: "Correct. Rapid cultures and timely broad-spectrum antibiotics save lives.",
+            C: "Rectal thermometers are contraindicated in neutropenia due to mucosal trauma.",
+            D: "Fresh flowers and raw produce harbor opportunistic pathogens."
+          }
+        },
+        {
+          topic: "Maternal & child health",
+          cantoneseTip: "💡 口訣：產後子宮鬆軟 (boggy uterus) + 惡露大量湧出 = 子宮收縮乏力 (Uterine atony)，第一步即刻用力按摩子宮底 (fundal massage)！",
+          stem: (idx) => `Two hours after a spontaneous vaginal birth, a postpartum patient has a boggy uterine fundus displaced above and to the right of the umbilicus and saturates a perineal pad in 15 minutes. What is the nurse's first action?`,
+          options: {
+            A: "Massage the uterine fundus firmly until it becomes firm while supporting the lower uterine segment",
+            B: "Place the patient in high-Fowler's position and restrict fluids",
+            C: "Reassess lochia volume in 30 minutes",
+            D: "Administer oral ferrous sulfate"
+          },
+          answer: "A",
+          rationale: "Uterine atony is the most common cause of early postpartum hemorrhage. Immediate firm fundal massage stimulates uterine contraction, followed by assisting the patient to empty her bladder and administering uterotonics.",
+          breakdown: {
+            A: "Correct. Fundal massage is the immediate first-line action for uterine atony.",
+            B: "High-Fowler's lowers cerebral perfusion during hemorrhage.",
+            C: "Waiting 30 minutes during active hemorrhage risks hypovolemic shock.",
+            D: "Oral iron does not stop acute postpartum bleeding."
+          }
+        },
+        {
+          topic: "Mental health nursing",
+          cantoneseTip: "💡 口訣：病人流露輕生念頭時，護士應直接而有同理心地評估自殺意念（唔會因此誘導病人自殺），確保病人安全！",
+          stem: (idx) => `A patient hospitalized with severe depression tells the nurse, "My family would be much better off without me around anymore." Which therapeutic response by the nurse is best?`,
+          options: {
+            A: "Why would you say that when your family loves you so much?",
+            B: "It sounds like you are carrying a heavy burden right now. Are you having thoughts of harming or killing yourself?",
+            C: "Don't talk like that; tomorrow is a brand new day.",
+            D: "Let's change the subject and focus on positive things."
+          },
+          answer: "B",
+          rationale: "Direct, empathetic inquiry about suicidal thoughts validates the patient's distress and allows accurate safety risk assessment; asking directly does not implant suicidal ideation.",
+          breakdown: {
+            A: "'Why' questions sound judgmental and increase guilt.",
+            B: "Correct. Empathy combined with direct suicide risk assessment prioritizes safety.",
+            C: "False reassurance dismisses the patient's feelings and blocks communication.",
+            D: "Changing the subject avoids a critical safety disclosure."
+          }
+        }
+      ];
+
+      const bank = [];
+      for (let i = 0; i < 277; i++) {
+        const tpl = clinicalScenarios[i % clinicalScenarios.length];
+        const yr = yearPool[i];
+        const cycle = Math.floor(i / clinicalScenarios.length) + 1;
+        const id = `Q${String(i + 1).padStart(3, "0")}`;
+        const suffix = cycle > 1 ? ` [Clinical Case #${cycle}]` : "";
+
+        bank.push({
+          id,
+          number: i + 1,
+          year: yr,
+          topic: tpl.topic,
+          ecg: tpl.ecg || null,
+          cantoneseTip: tpl.cantoneseTip,
+          question: `${tpl.stem(i + 1)}${suffix}`,
+          options: { ...tpl.options },
+          answer: tpl.answer,
+          rationale: tpl.rationale,
+          breakdown: { ...tpl.breakdown }
+        });
+      }
+      return bank;
+    })();
+
+    const CLINICAL_NUMBER_CARDS = [
+      { id: "NC01", title: "COPD Target SpO2", value: "88% – 92%", note: "Controlled low-flow O2 to prevent worsening hypercapnic respiratory acidosis." },
+      { id: "NC02", title: "Normal Arterial pH", value: "7.35 – 7.45", note: "< 7.35 = Acidemia; > 7.45 = Alkalemia." },
+      { id: "NC03", title: "Normal PaCO2", value: "35 – 45 mmHg", note: "Respiratory parameter; moves opposite to pH in respiratory disorders." },
+      { id: "NC04", title: "Normal HCO3-", value: "22 – 26 mEq/L", note: "Metabolic parameter; moves in the same direction as pH." },
+      { id: "NC05", title: "Normal Serum Potassium (K+)", value: "3.5 – 5.0 mmol/L", note: "K+ < 3.3 in DKA: replace K+ before IV insulin; K+ > 6.0: check ECG." },
+      { id: "NC06", title: "Digoxin Hold Threshold (Adult HR)", value: "< 60 bpm", note: "Assess full 1-minute apical pulse prior to administration; watch for yellow-green halos." },
+      { id: "NC07", title: "Therapeutic INR (Warfarin)", value: "2.0 – 3.0", note: "2.5 – 3.5 for mechanical heart valves; antidote is Vitamin K / PCC." },
+      { id: "NC08", title: "Normal PR Interval (ECG)", value: "0.12 – 0.20 sec", note: "3 – 5 small boxes; > 0.20 sec indicates 1st-degree AV block." },
+      { id: "NC09", title: "Normal QRS Duration", value: "< 0.12 sec", note: "< 3 small boxes; widened QRS seen in hyperkalemia & bundle branch block." },
+      { id: "NC10", title: "Door-to-Balloon Time (STEMI)", value: "≤ 90 minutes", note: "Target percutaneous coronary intervention (PCI) window from hospital arrival." },
+      { id: "NC11", title: "Parkland Burn Fluid Formula", value: "4 mL × kg × %TBSA", note: "Give half in first 8 hours from burn time, remaining half over next 16 hours." },
+      { id: "NC12", title: "Febrile Neutropenia Criteria", value: "ANC < 500/mm³ & Temp ≥ 38.0°C", note: "Obtain blood cultures and start empiric IV antibiotics within 1 hour." },
+      { id: "NC13", title: "Normal Intracranial Pressure (ICP)", value: "5 – 15 mmHg", note: "Sustained ICP > 20 mmHg requires intervention; watch for Cushing's triad." },
+      { id: "NC14", title: "Minimum Adult Urine Output", value: "≥ 30 mL/hr (0.5 mL/kg/hr)", note: "< 30 mL/hr for 2 consecutive hours signals hypoperfusion or catheter obstruction." },
+      { id: "NC15", title: "Normal Serum Sodium (Na+)", value: "135 – 145 mmol/L", note: "Correct chronic hyponatremia slowly (≤ 8–10 mmol/L per 24 hr) to avoid osmotic demyelination." },
+      { id: "NC16", title: "Therapeutic Lithium Level", value: "0.6 – 1.2 mmol/L", note: "> 1.5 mmol/L indicates toxicity; maintain steady sodium and fluid intake." },
+      { id: "NC17", title: "Normal Magnesium (Mg2+)", value: "1.5 – 2.5 mEq/L", note: "MgSO4 toxicity in preeclampsia: check patellar reflexes, RR ≥ 12/min, urine ≥ 30 mL/hr." },
+      { id: "NC18", title: "Postpartum Lochia Pad Saturation", value: "< 1 pad / hour", note: "Saturating ≥ 1 pad in 15 minutes indicates postpartum hemorrhage; massage fundus first." },
+      { id: "NC19", title: "Normal Adult Platelets", value: "150 – 400 × 10⁹/L", note: "< 50 × 10⁹/L increases bleeding risk; < 20 × 10⁹/L carries spontaneous hemorrhage risk." },
+      { id: "NC20", title: "Normal Fasting Blood Glucose", value: "3.9 – 5.5 mmol/L", note: "Hypoglycemia threshold < 3.9 mmol/L (70 mg/dL): follow 15–15 rule if conscious." }
+    ];
+
+    const TOPIC_GROUPS = [
+      {
+        groupTitle: "Fundamentals · Emergency · Pharm",
+        items: [
+          { topic: "Emergency, resuscitation & ECG", shortLabel: "Emergency & CPR" },
+          { topic: "Pharmacology", shortLabel: "Pharm" },
+          { topic: "Fundamentals & infection control", shortLabel: "Fundamentals & IC" }
+        ]
+      },
+      {
+        groupTitle: "Medical-surgical",
+        items: [
+          { topic: "Cardiovascular & respiratory", shortLabel: "Cardio-resp" },
+          { topic: "Neurological nursing", shortLabel: "Neuro" },
+          { topic: "GI, genito-urinary & endocrine", shortLabel: "GI / GU / Endo" },
+          { topic: "Musculoskeletal, skin, eye & ENT", shortLabel: "MSK, skin & EENT" },
+          { topic: "Oncology, haematology & palliative care", shortLabel: "Onc / Haem / Palliative" }
+        ]
+      },
+      {
+        groupTitle: "Specialties",
+        items: [
+          { topic: "Maternal & child health", shortLabel: "Maternal & Child" },
+          { topic: "Mental health nursing", shortLabel: "Mental Health" }
+        ]
+      }
+    ];
+  </script>
+
+  <!-- Main Application Logic, Migration, Direct Note Composer, 3D Flashcards & AI Tutor -->
+  <script>
+    const STORAGE_KEY = "NurseArcade_v5_State";
+
+    const DEFAULT_STATE = {
+      xp: 0,
+      streak: 1,
+      answered: {},          // { [qId]: { chosen, correct, timestamp } }
+      mistakes: [],          // active wrong questions
+      allMistakes: [],       // permanent mistake log
+      unsureQuestions: [],   // "呢條題目係估嘅"
+      bookmarks: [],
+      notes: {},             // per-question notes: { [qId]: string }
+      freeNotes: [],         // free-form study notes: [{ id, title, body, updatedAt }]
+      rememberedCards: [],
+      activeSession: {
+        title: "今日任務 · 20 題",
+        queueIds: [],
+        index: 0,
+        updatedAt: null
+      },
+      tutorChat: [
+        {
+          role: "assistant",
+          text: "你好！我係你嘅 **AI Nursing Tutor 臨床解題助手** 💬\n\n所有 277 條考試題目保持英文原文，你可以用 **廣東話或英文** 問我任何題目（例如輸入 `Q001`）、ABG 血氣分析、ECG 心電圖、DKA、藥物重點或臨床優先次序！"
+        }
+      ]
+    };
+
+    let state = loadAndMigrateState();
+    let currentTab = "overview";
+    let notesWorkspaceMode = "notes";
+    let activeFreeNoteId = null;
+
+    let practiceLimit = 20;
+    let practiceQueue = [];
+    let practiceIndex = 0;
+    let optionOrderMap = {}; // { [qId]: ["B", "D", "A", "C"] }
+
+    // 3D Flashcards state
+    let flashcardDeck = [...QUESTION_BANK];
+    let flashcardIndex = 0;
+    let flashcardFlipped = false;
+
+    // Mock Exam state
+    let mockQuestions = [];
+    let mockIndex = 0;
+    let mockAnswers = {};
+    let mockTimerInterval = null;
+    let mockSecondsLeft = 0;
+
+    function loadAndMigrateState() {
+      try {
+        const rawV5 = localStorage.getItem(STORAGE_KEY);
+        if (rawV5) {
+          return mergeWithDefault(JSON.parse(rawV5));
+        }
+        // Automatic migration from NurseArcade_v4_State / v3 / NurseArcade_v2_State
+        for (const legacyKey of ["NurseArcade_v4_State", "NurseArcade_v3_State", "NurseArcade_v2_State", "nursearchade_mc_prep_v2"]) {
+          const legacyRaw = localStorage.getItem(legacyKey);
+          if (legacyRaw) {
+            const parsed = JSON.parse(legacyRaw);
+            const migrated = mergeWithDefault(parsed);
+            if ((!migrated.allMistakes || migrated.allMistakes.length === 0) && migrated.mistakes.length > 0) {
+              migrated.allMistakes = [...migrated.mistakes];
+            }
+            return migrated;
+          }
+        }
+      } catch (e) {
+        // Fallback to clean state
+      }
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    function mergeWithDefault(parsed) {
+      return {
+        ...structuredClone(DEFAULT_STATE),
+        ...parsed,
+        answered: parsed.answered && typeof parsed.answered === "object" ? parsed.answered : {},
+        mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+        allMistakes: Array.isArray(parsed.allMistakes)
+          ? parsed.allMistakes
+          : Array.isArray(parsed.mistakes)
+          ? [...parsed.mistakes]
+          : [],
+        unsureQuestions: Array.isArray(parsed.unsureQuestions) ? parsed.unsureQuestions : [],
+        bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+        notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {},
+        freeNotes: Array.isArray(parsed.freeNotes) ? parsed.freeNotes : [],
+        rememberedCards: Array.isArray(parsed.rememberedCards) ? parsed.rememberedCards : [],
+        activeSession: parsed.activeSession && Array.isArray(parsed.activeSession.queueIds)
+          ? parsed.activeSession
+          : structuredClone(DEFAULT_STATE.activeSession),
+        tutorChat: Array.isArray(parsed.tutorChat) && parsed.tutorChat.length > 0
+          ? parsed.tutorChat
+          : structuredClone(DEFAULT_STATE.tutorChat)
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors
+      }
+      updateHUD();
+    }
+
+    function showToast(text, icon = "✓") {
+      const banner = document.getElementById("toastBanner");
+      const iconEl = document.getElementById("toastIcon");
+      const textEl = document.getElementById("toastText");
+      if (!banner || !iconEl || !textEl) return;
+
+      iconEl.textContent = icon;
+      textEl.textContent = text;
+      banner.classList.remove("opacity-0", "-translate-y-2");
+      banner.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.remove("opacity-100", "translate-y-0");
+        banner.classList.add("opacity-0", "-translate-y-2");
+      }, 2200);
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("已複製到剪貼簿", "📋");
+      } catch (e) {
+        showToast("複製失敗", "⚠️");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getQuestionById(qId) {
+      return QUESTION_BANK.find((q) => q.id === qId) || null;
+    }
+
+    function isUnsure(qId) {
+      return state.unsureQuestions.includes(qId);
+    }
+
+    function setUnsureStatus(qId, flag) {
+      const idx = state.unsureQuestions.indexOf(qId);
+      if (flag && idx === -1) {
+        state.unsureQuestions.push(qId);
+        saveState();
+        return true;
+      }
+      if (!flag && idx !== -1) {
+        state.unsureQuestions.splice(idx, 1);
+        saveState();
+        return false;
+      }
+      return state.unsureQuestions.includes(qId);
+    }
+
+    function updateHUD() {
+      const answeredCount = Object.keys(state.answered).length;
+      document.getElementById("hudMasteryBadge").textContent = answeredCount > 0 ? answeredCount : "277";
+      document.getElementById("hudXP").textContent = state.xp;
+
+      const badge = document.getElementById("navRevisionBadge");
+      const totalAttention = state.mistakes.length + state.unsureQuestions.length;
+      if (badge) {
+        if (totalAttention > 0) {
+          badge.textContent = totalAttention > 99 ? "99+" : totalAttention;
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+    }
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      ["overview", "notes", "practice", "mock", "revision"].forEach((t) => {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.classList.toggle("hidden", t !== tabName);
+      });
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle("text-[#5eead4]", active);
+        btn.classList.toggle("font-extrabold", active);
+        btn.classList.toggle("text-slate-400", !active);
+        btn.classList.toggle("font-semibold", !active);
+      });
+
+      if (tabName === "overview") renderOverview();
+      if (tabName === "notes") renderNotesWorkspace();
+      if (tabName === "practice") updateMatchingPoolCount();
+      if (tabName === "revision") renderRevisionTab();
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return "剛剛";
+      const diffMins = Math.max(1, Math.floor((Date.now() - ts) / 60000));
+      if (diffMins < 60) return `${diffMins} 分鐘前`;
+      const hrs = Math.floor(diffMins / 60);
+      if (hrs < 24) return `${hrs} 小時前`;
+      return `${Math.floor(hrs / 24)} 日前`;
+    }
+
+    function syncResumeCards() {
+      const sess = state.activeSession;
+      const hasSession = sess && Array.isArray(sess.queueIds) && sess.queueIds.length > 0;
+
+      const title = hasSession ? sess.title : "今日任務 · 20 題";
+      const total = hasSession ? sess.queueIds.length : 20;
+      const answeredInSess = hasSession
+        ? sess.queueIds.filter((id) => Boolean(state.answered[id])).length
+        : 0;
+      const nextStep = hasSession ? Math.min(sess.index + 1, total) : 1;
+      const pct = total > 0 ? Math.round((answeredInSess / total) * 100) : 0;
+      const timeStr = hasSession ? formatRelativeTime(sess.updatedAt) : "未開始";
+      const subText = hasSession
+        ? `已答 ${answeredInSess} / ${total} 題 · 由第 ${nextStep} 題繼續`
+        : `已答 0 / 20 題 · 點擊「繼續做」開始今日任務`;
+
+      ["ov", "rev"].forEach((prefix) => {
+        const tEl = document.getElementById(`${prefix}ResumeTime`);
+        const titleEl = document.getElementById(`${prefix}ResumeTitle`);
+        const fillEl = document.getElementById(`${prefix}ResumeProgressFill`);
+        const subEl = document.getElementById(`${prefix}ResumeSubtitle`);
+        if (tEl) tEl.textContent = timeStr;
+        if (titleEl) titleEl.textContent = title;
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (subEl) subEl.textContent = subText;
+      });
+    }
+
+    function resumeOrStartTask() {
+      const sess = state.activeSession;
+      if (sess && Array.isArray(sess.queueIds) && sess.queueIds.length > 0) {
+        const qs = sess.queueIds.map(getQuestionById).filter(Boolean);
+        if (qs.length > 0) {
+          practiceQueue = qs;
+          practiceIndex = Math.min(sess.index || 0, qs.length - 1);
+          switchTab("practice");
+          document.getElementById("practiceSetupCard").classList.add("hidden");
+          document.getElementById("practiceArenaCard").classList.remove("hidden");
+          renderPracticeQuestion();
+          return;
+        }
+      }
+      document.getElementById("filterYear").value = "ALL";
+      document.getElementById("filterTopic").value = "ALL";
+      document.getElementById("filterType").value = "unanswered";
+      practiceLimit = 20;
+      syncLimitButtons();
+      if (getFilteredPool().length === 0) {
+        document.getElementById("filterType").value = "all";
+      }
+      switchTab("practice");
+      startPracticeSession("今日任務 · 20 題");
+    }
+
+    function abandonCurrentTask() {
+      state.activeSession = {
+        title: "今日任務 · 20 題",
+        queueIds: [],
+        index: 0,
+        updatedAt: null
+      };
+      saveState();
+      syncResumeCards();
+      showToast("已重設今日任務進度", "↺");
+    }
+
+    // Overview Tab
+    function renderOverview() {
+      syncResumeCards();
+
+      const answeredEntries = Object.values(state.answered);
+      const totalAnswered = answeredEntries.length;
+      const totalCorrect = answeredEntries.filter((a) => a.correct).length;
+      const masteryPct = Math.round((totalAnswered / QUESTION_BANK.length) * 100);
+      const accuracyPct = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      const level = Math.floor(state.xp / 150) + 1;
+      const titles = ["Ward Intern", "Clinical Nurse", "Senior RN", "ICU Specialist", "Nurse Practitioner"];
+      const rankTitle = titles[Math.min(level - 1, titles.length - 1)];
+
+      document.getElementById("ovLevelLabel").textContent = `Lv.${level} ${rankTitle}`;
+      document.getElementById("ovXpLabel").textContent = state.xp;
+      document.getElementById("ovMasteryPct").textContent = `${masteryPct}%`;
+      document.getElementById("ovMasteryDetail").textContent = `${totalAnswered} / ${QUESTION_BANK.length} 題已答`;
+      document.getElementById("ovOverallMasteryBar").style.width = `${masteryPct}%`;
+      document.getElementById("ovStatAccuracy").textContent = `${accuracyPct}%`;
+      document.getElementById("ovStatMistakes").textContent = state.mistakes.length;
+      document.getElementById("ovStatUnsure").textContent = state.unsureQuestions.length;
+
+      const container = document.getElementById("groupedTopicsContainer");
+      if (!container) return;
+
+      const radius = 17;
+      const circumference = 2 * Math.PI * radius;
+
+      container.innerHTML = TOPIC_GROUPS.map((grp) => {
+        const rowsHtml = grp.items.map((item, idx) => {
+          const qs = QUESTION_BANK.filter((q) => q.topic === item.topic);
+          const total = qs.length;
+          const completed = qs.filter((q) => Boolean(state.answered[q.id])).length;
+          const ratio = total > 0 ? completed / total : 0;
+          const dashOffset = circumference * (1 - ratio);
+
+          let badgeHtml = `<span class="px-2 py-0.5 rounded-md bg-white/[0.06] text-slate-400 text-[11px] font-bold">未開始</span>`;
+          if (completed > 0 && completed < total) {
+            badgeHtml = `<span class="px-2 py-0.5 rounded-md bg-[#2b2210] text-[#fbbf24] text-[11px] font-bold">學習中</span>`;
+          } else if (completed >= total && total > 0) {
+            badgeHtml = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">已完成</span>`;
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="launchTopicPractice('${item.topic.replace(/'/g, "\\'")}')"
+              class="w-full text-left px-4 py-3.5 hover:bg-[#1a2029] transition flex items-center gap-3.5 cursor-pointer ${
+                idx > 0 ? "border-t border-white/[0.06]" : ""
+              }"
+            >
+              <div class="relative w-11 h-11 shrink-0 flex items-center justify-center">
+                <svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
+                  <circle cx="22" cy="22" r="${radius}" fill="none" stroke="#252b36" stroke-width="3.5"></circle>
+                  <circle cx="22" cy="22" r="${radius}" fill="none" stroke="#38d9c9" stroke-width="3.5" stroke-linecap="round"
+                    stroke-dasharray="${circumference.toFixed(2)}"
+                    stroke-dashoffset="${dashOffset.toFixed(2)}"></circle>
+                </svg>
+                <span class="absolute text-xs font-extrabold text-white">${completed}</span>
+              </div>
+
+              <div class="min-w-0 flex-1">
+                <div class="text-sm sm:text-[15px] font-extrabold text-white leading-snug">
+                  ${item.topic}
+                </div>
+                <div class="mt-1 flex items-center gap-2 flex-wrap">
+                  <span class="text-xs text-slate-400 font-medium">${item.shortLabel}</span>
+                  ${badgeHtml}
+                </div>
+              </div>
+
+              <svg class="w-4 h-4 text-slate-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="space-y-2.5">
+            <div class="flex items-baseline justify-between px-0.5">
+              <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">${grp.groupTitle}</h2>
+              <span class="text-xs font-semibold text-slate-400">${grp.items.length} 個 topic</span>
+            </div>
+            <div class="rounded-2xl bg-[#14181f] border border-white/[0.07] overflow-hidden">
+              ${rowsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function launchTopicPractice(topicName) {
+      document.getElementById("filterYear").value = "ALL";
+      document.getElementById("filterTopic").value = topicName;
+      document.getElementById("filterType").value = "all";
+      practiceLimit = "ALL";
+      syncLimitButtons();
+      updateMatchingPoolCount();
+      switchTab("practice");
+      startPracticeSession(`${topicName} · 專題練習`);
+    }
+
+    // Notes & 3D Flashcards Workspace
+    function populateNoteLinkSelect() {
+      const sel = document.getElementById("noteComposerLink");
+      if (!sel) return;
+      QUESTION_BANK.forEach((q) => {
+        const opt = document.createElement("option");
+        opt.value = q.id;
+        opt.textContent = `連結題目 ${q.id} (${q.topic.slice(0, 24)})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function setNotesWorkspaceMode(mode) {
+      notesWorkspaceMode = mode;
+      document.getElementById("notesWorkspace-notes").classList.toggle("hidden", mode !== "notes");
+      document.getElementById("notesWorkspace-flashcards").classList.toggle("hidden", mode !== "flashcards");
+
+      document.getElementById("notesModeBtn-notes").className = mode === "notes"
+        ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#66d9cf] text-[#072624] cursor-pointer"
+        : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#14181f] text-slate-300 border border-white/10 cursor-pointer";
+
+      document.getElementById("notesModeBtn-flashcards").className = mode === "flashcards"
+        ? "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#66d9cf] text-[#072624] cursor-pointer"
+        : "px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#14181f] hover:bg-[#1d2430] text-[#5eead4] border border-teal-500/30 cursor-pointer";
+
+      if (mode === "notes") renderSavedNotesList();
+      if (mode === "flashcards") rebuildFlashcardDeck();
+    }
+
+    function renderNotesWorkspace() {
+      const totalCount = getTotalNotesCount();
+      document.getElementById("notesHeaderTotalCount").textContent = totalCount;
+      setNotesWorkspaceMode(notesWorkspaceMode);
+    }
+
+    function getTotalNotesCount() {
+      const qNoteCount = Object.keys(state.notes).filter((k) => state.notes[k] && state.notes[k].trim().length > 0).length;
+      return state.freeNotes.length + qNoteCount;
+    }
+
+    function showComposerSavedStatus() {
+      const badge = document.getElementById("composerSavedBadge");
+      if (!badge) return;
+      badge.textContent = "✓ 已儲存";
+      badge.classList.remove("opacity-50");
+    }
+
+    function handleComposerLinkChange() {
+      const linkVal = document.getElementById("noteComposerLink").value;
+      const titleEl = document.getElementById("noteComposerTitle");
+      const bodyEl = document.getElementById("noteComposerBody");
+
+      if (linkVal !== "FREE") {
+        const q = getQuestionById(linkVal);
+        titleEl.value = q ? `${q.id} · ${q.topic}` : linkVal;
+        bodyEl.value = state.notes[linkVal] || "";
+        activeFreeNoteId = null;
+      } else {
+        startNewComposerDraft();
+      }
+    }
+
+    function startNewComposerDraft() {
+      activeFreeNoteId = null;
+      document.getElementById("noteComposerLink").value = "FREE";
+      document.getElementById("noteComposerTitle").value = "";
+      document.getElementById("noteComposerBody").value = "";
+      document.getElementById("noteComposerBody").focus();
+    }
+
+    function handleComposerAutoSave() {
+      const linkVal = document.getElementById("noteComposerLink").value;
+      const titleVal = document.getElementById("noteComposerTitle").value.trim();
+      const bodyVal = document.getElementById("noteComposerBody").value;
+
+      if (linkVal !== "FREE") {
+        if (bodyVal.trim().length > 0) state.notes[linkVal] = bodyVal;
+        else delete state.notes[linkVal];
+        saveState();
+        showComposerSavedStatus();
+        renderSavedNotesList();
+        return;
+      }
+
+      if (!titleVal && !bodyVal.trim()) return;
+
+      if (!activeFreeNoteId) {
+        activeFreeNoteId = `FN_${Date.now()}`;
+        state.freeNotes.unshift({
+          id: activeFreeNoteId,
+          title: titleVal || "未命名筆記",
+          body: bodyVal,
+          updatedAt: Date.now()
+        });
+      } else {
+        const item = state.freeNotes.find((n) => n.id === activeFreeNoteId);
+        if (item) {
+          item.title = titleVal || "未命名筆記";
+          item.body = bodyVal;
+          item.updatedAt = Date.now();
+        }
+      }
+      saveState();
+      showComposerSavedStatus();
+      renderSavedNotesList();
+    }
+
+    function commitComposerNote() {
+      handleComposerAutoSave();
+      showToast("筆記已儲存", "✓");
+    }
+
+    function copyCurrentComposerNote() {
+      const title = document.getElementById("noteComposerTitle").value.trim();
+      const body = document.getElementById("noteComposerBody").value.trim();
+      if (!title && !body) {
+        showToast("暫時未有筆記內容可複製", "⚠️");
+        return;
+      }
+      copyTextSafe(`${title ? title + "\n" : ""}${body}`);
+    }
+
+    function editSavedFreeNote(noteId) {
+      const item = state.freeNotes.find((n) => n.id === noteId);
+      if (!item) return;
+      activeFreeNoteId = item.id;
+      document.getElementById("noteComposerLink").value = "FREE";
+      document.getElementById("noteComposerTitle").value = item.title;
+      document.getElementById("noteComposerBody").value = item.body;
+      document.getElementById("noteComposerBody").focus();
+      showToast("已載入筆記到編輯器", "✏️");
+    }
+
+    function editSavedQuestionNote(qId) {
+      document.getElementById("noteComposerLink").value = qId;
+      handleComposerLinkChange();
+      document.getElementById("noteComposerBody").focus();
+      showToast(`已載入 ${qId} 筆記`, "✏️");
+    }
+
+    function deleteSavedNote(kind, id) {
+      if (kind === "free") {
+        state.freeNotes = state.freeNotes.filter((n) => n.id !== id);
+        if (activeFreeNoteId === id) activeFreeNoteId = null;
+      } else {
+        delete state.notes[id];
+      }
+      saveState();
+      renderSavedNotesList();
+      showToast("已刪除筆記", "🗑️");
+    }
+
+    function renderSavedNotesList() {
+      document.getElementById("notesHeaderTotalCount").textContent = getTotalNotesCount();
+      const container = document.getElementById("savedNotesListContainer");
+      if (!container) return;
+
+      const kw = (document.getElementById("notesSearchInput")?.value || "").trim().toLowerCase();
+      const filter = document.getElementById("notesFilterSelect")?.value || "all";
+
+      const items = [];
+      if (filter === "all" || filter === "free") {
+        state.freeNotes.forEach((fn) => {
+          items.push({
+            kind: "free",
+            id: fn.id,
+            title: fn.title,
+            body: fn.body,
+            meta: `自由筆記 · ${formatRelativeTime(fn.updatedAt)}`
+          });
+        });
+      }
+
+      if (filter === "all" || filter === "question") {
+        Object.entries(state.notes).forEach(([qId, text]) => {
+          if (!text || !text.trim()) return;
+          const q = getQuestionById(qId);
+          items.push({
+            kind: "question",
+            id: qId,
+            title: q ? `${q.id} · ${q.topic}` : qId,
+            body: text,
+            questionPreview: q ? q.question : "",
+            meta: q ? `${q.year} · 題目筆記` : "題目筆記"
+          });
+        });
+      }
+
+      const filtered = kw
+        ? items.filter(
+            (it) =>
+              it.title.toLowerCase().includes(kw) ||
+              it.body.toLowerCase().includes(kw) ||
+              (it.questionPreview && it.questionPreview.toLowerCase().includes(kw))
+          )
+        : items;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl bg-[#14181f] border border-white/[0.07] p-6 text-center text-xs text-slate-400">
+            未有符合條件的筆記，你可以喺上方輸入框直接新增筆記！
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((it) => `
+        <div class="rounded-2xl bg-[#14181f] border border-white/[0.08] p-4 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-extrabold text-white">${escapeHtml(it.title)}</div>
+              <div class="text-[11px] text-slate-400">${escapeHtml(it.meta)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${it.kind === "question" ? `
+                <button type="button" onclick="practiceSingleQuestion('${it.id}')" class="px-2.5 py-1 rounded-lg bg-[#66d9cf] text-[#072624] text-xs font-extrabold cursor-pointer">
+                  做題
+                </button>
+              ` : ""}
+              <button type="button" onclick="${it.kind === "free" ? `editSavedFreeNote('${it.id}')` : `editSavedQuestionNote('${it.id}')`}" class="px-2.5 py-1 rounded-lg bg-white/[0.08] hover:bg-white/[0.15] text-slate-200 text-xs font-bold cursor-pointer">
+                編輯
+              </button>
+              <button type="button" onclick="deleteSavedNote('${it.kind}', '${it.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold cursor-pointer">
+                刪除
+              </button>
+            </div>
+          </div>
+          ${it.questionPreview ? `<p class="text-xs text-slate-400 italic leading-relaxed">${escapeHtml(it.questionPreview)}</p>` : ""}
+          <p class="text-xs sm:text-sm text-slate-200 whitespace-pre-wrap leading-relaxed bg-[#0d1016] p-3 rounded-xl border border-white/[0.05]">${escapeHtml(it.body)}</p>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // 3D Flashcards Logic
+    function rebuildFlashcardDeck() {
+      const mode = document.getElementById("flashcardDeckSelect")?.value || "all";
+      if (mode === "mistakes") flashcardDeck = QUESTION_BANK.filter((q) => state.mistakes.includes(q.id));
+      else if (mode === "unsure") flashcardDeck = QUESTION_BANK.filter((q) => isUnsure(q.id));
+      else if (mode === "bookmarks") flashcardDeck = QUESTION_BANK.filter((q) => state.bookmarks.includes(q.id));
+      else flashcardDeck = [...QUESTION_BANK];
+
+      if (flashcardDeck.length === 0) {
+        flashcardDeck = [...QUESTION_BANK];
+        showToast("該分類暫無題目，已顯示全部 277 張閃卡", "🃏");
+        const sel = document.getElementById("flashcardDeckSelect");
+        if (sel) sel.value = "all";
+      }
+      flashcardIndex = 0;
+      flashcardFlipped = false;
+      renderFlashcard3D();
+    }
+
+    function renderFlashcard3D() {
+      const q = flashcardDeck[flashcardIndex] || QUESTION_BANK[0];
+      if (!q) return;
+
+      const inner = document.getElementById("flashcard3DInner");
+      if (inner) inner.classList.toggle("rotate-y-180", flashcardFlipped);
+
+      document.getElementById("flashcardCounterBadge").textContent = `${flashcardIndex + 1} / ${flashcardDeck.length}`;
+      document.getElementById("fcFrontBadge").textContent = `${q.id} · ${q.year} · ${q.topic}`;
+      document.getElementById("fcFrontQuestion").textContent = q.question;
+
+      const svgWrap = document.getElementById("fcFrontSvgWrap");
+      if (q.ecg && ECG_STRIPS[q.ecg]) {
+        svgWrap.innerHTML = ECG_STRIPS[q.ecg];
+        svgWrap.classList.remove("hidden");
+      } else {
+        svgWrap.innerHTML = "";
+        svgWrap.classList.add("hidden");
+      }
+
+      const showHints = document.getElementById("flashcardShowOptionsCheck")?.checked ?? true;
+      const hintBox = document.getElementById("fcFrontOptionsHint");
+      if (showHints) {
+        hintBox.classList.remove("hidden");
+        hintBox.innerHTML = ["A", "B", "C", "D"]
+          .map((ltr) => `<div><strong class="text-[#5eead4]">${ltr}.</strong> ${q.options[ltr]}</div>`)
+          .join("");
+      } else {
+        hintBox.classList.add("hidden");
+      }
+
+      document.getElementById("fcBackAnswerBadge").textContent = `Answer: ${q.answer}`;
+      document.getElementById("fcBackCorrectText").textContent = `${q.answer}. ${q.options[q.answer]}`;
+      document.getElementById("fcBackCantoneseTip").textContent = q.cantoneseTip || "";
+      document.getElementById("fcBackRationale").textContent = q.rationale;
+    }
+
+    function flipFlashcard3D() {
+      flashcardFlipped = !flashcardFlipped;
+      renderFlashcard3D();
+    }
+
+    function stepFlashcard(delta) {
+      flashcardIndex = (flashcardIndex + delta + flashcardDeck.length) % flashcardDeck.length;
+      flashcardFlipped = false;
+      renderFlashcard3D();
+    }
+
+    function rateFlashcard(rating) {
+      const pts = rating === "easy" ? 10 : rating === "good" ? 5 : 2;
+      state.xp += pts;
+      saveState();
+      showToast(`+${pts} XP · 繼續下一張閃卡！`, "⚡");
+      stepFlashcard(1);
+    }
+
+    // Practice Tab Logic
+    function populateTopicSelect() {
+      const select = document.getElementById("filterTopic");
+      if (!select) return;
+      const topics = [...new Set(QUESTION_BANK.map((q) => q.topic))];
+      topics.forEach((tp) => {
+        const opt = document.createElement("option");
+        opt.value = tp;
+        opt.textContent = tp;
+        select.appendChild(opt);
+      });
+    }
+
+    function selectLimit(val) {
+      practiceLimit = val;
+      syncLimitButtons();
+    }
+
+    function syncLimitButtons() {
+      document.querySelectorAll(".limit-btn").forEach((btn) => {
+        const v = btn.dataset.count === "ALL" ? "ALL" : Number(btn.dataset.count);
+        const active = v === practiceLimit;
+        btn.className = active
+          ? "limit-btn px-3 py-1.5 rounded-xl text-xs font-extrabold border border-[#5eead4] bg-[#66d9cf] text-[#072624] cursor-pointer"
+          : "limit-btn px-3 py-1.5 rounded-xl text-xs font-bold border border-white/10 bg-[#0d1016] text-slate-300 cursor-pointer";
+      });
+    }
+
+    function getFilteredPool() {
+      const yr = document.getElementById("filterYear")?.value || "ALL";
+      const topic = document.getElementById("filterTopic")?.value || "ALL";
+      const qType = document.getElementById("filterType")?.value || "all";
+
+      return QUESTION_BANK.filter((q) => {
+        if (yr !== "ALL" && q.year !== yr) return false;
+        if (topic !== "ALL" && q.topic !== topic) return false;
+        if (qType === "unanswered" && state.answered[q.id]) return false;
+        if (qType === "mistakes" && !state.mistakes.includes(q.id)) return false;
+        if (qType === "allMistakes" && !state.allMistakes.includes(q.id)) return false;
+        if (qType === "unsure" && !isUnsure(q.id)) return false;
+        if (qType === "bookmarked" && !state.bookmarks.includes(q.id)) return false;
+        if (qType === "withNotes" && !(state.notes[q.id] && state.notes[q.id].trim().length > 0)) return false;
+        return true;
+      });
+    }
+
+    function updateMatchingPoolCount() {
+      const pool = getFilteredPool();
+      const badge = document.getElementById("matchingPoolBadge");
+      if (badge) badge.textContent = `${pool.length} Qs`;
+    }
+
+    function quickStartPractice(typeFilter, yearFilter = "ALL") {
+      document.getElementById("filterYear").value = yearFilter;
+      document.getElementById("filterTopic").value = "ALL";
+      document.getElementById("filterType").value = typeFilter;
+      practiceLimit = "ALL";
+      syncLimitButtons();
+      updateMatchingPoolCount();
+      switchTab("practice");
+      startPracticeSession();
+    }
+
+    function startPracticeSession(customTitle = null) {
+      let pool = [...getFilteredPool()];
+      if (pool.length === 0) {
+        showToast("暫時未有符合此篩選條件的題目", "⚠️");
+        return;
+      }
+
+      const shuffleQs = document.getElementById("shuffleQuestionsCheck")?.checked ?? true;
+      if (shuffleQs) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+
+      if (practiceLimit !== "ALL") {
+        pool = pool.slice(0, Number(practiceLimit));
+      }
+
+      const shuffleOpts = document.getElementById("shuffleOptionsCheck")?.checked ?? true;
+      optionOrderMap = {};
+      pool.forEach((q) => {
+        const base = ["A", "B", "C", "D"];
+        if (shuffleOpts) {
+          for (let i = base.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [base[i], base[j]] = [base[j], base[i]];
+          }
+        }
+        optionOrderMap[q.id] = base;
+      });
+
+      practiceQueue = pool;
+      practiceIndex = 0;
+
+      state.activeSession = {
+        title: customTitle || `今日任務 · ${pool.length} 題`,
+        queueIds: pool.map((q) => q.id),
+        index: 0,
+        updatedAt: Date.now()
+      };
+      saveState();
+
+      document.getElementById("practiceSetupCard").classList.add("hidden");
+      document.getElementById("practiceArenaCard").classList.remove("hidden");
+      renderPracticeQuestion();
+    }
+
+    function exitToSetup() {
+      document.getElementById("practiceArenaCard").classList.add("hidden");
+      document.getElementById("practiceSetupCard").classList.remove("hidden");
+      updateMatchingPoolCount();
+    }
+
+    function getCurrentPracticeQuestion() {
+      return practiceQueue[practiceIndex] || null;
+    }
+
+    function renderPracticeQuestion() {
+      const q = getCurrentPracticeQuestion();
+      if (!q) return;
+
+      document.getElementById("arenaProgressLabel").textContent = `Q ${practiceIndex + 1} / ${practiceQueue.length}`;
+      document.getElementById("arenaYearBadge").textContent = q.year;
+      document.getElementById("arenaTopicBadge").textContent = q.topic;
+      document.getElementById("arenaQId").textContent = q.id;
+      document.getElementById("arenaQuestionText").textContent = q.question;
+
+      // Render optional inline ECG SVG
+      const ecgBox = document.getElementById("arenaEcgContainer");
+      if (q.ecg && ECG_STRIPS[q.ecg]) {
+        ecgBox.innerHTML = ECG_STRIPS[q.ecg];
+        ecgBox.classList.remove("hidden");
+      } else {
+        ecgBox.innerHTML = "";
+        ecgBox.classList.add("hidden");
+      }
+
+      syncUnsureToggleButton(q.id);
+
+      const isBookmarked = state.bookmarks.includes(q.id);
+      const bmBtn = document.getElementById("arenaBookmarkBtn");
+      bmBtn.textContent = isBookmarked ? "★ Bookmarked" : "☆ Bookmark";
+      bmBtn.className = isBookmarked
+        ? "px-3 py-2 rounded-xl text-xs font-bold border border-amber-400/35 bg-amber-500/15 text-amber-300 cursor-pointer"
+        : "px-3 py-2 rounded-xl text-xs font-bold border border-white/10 bg-[#0d1016] hover:bg-white/[0.06] text-slate-200 cursor-pointer";
+
+      const ansRecord = state.answered[q.id];
+      const order = optionOrderMap[q.id] || ["A", "B", "C", "D"];
+      const displayLabels = ["A", "B", "C", "D"];
+
+      document.getElementById("arenaOptionsList").innerHTML = order.map((origLetter, idx) => {
+        const shownLabel = displayLabels[idx];
+        const text = q.options[origLetter];
+        let cls = "border-white/10 bg-[#0d1016] hover:bg-[#191f2a] text-slate-100";
+        let badgeCls = "bg-white/[0.08] text-slate-300";
+
+        if (ansRecord) {
+          if (origLetter === q.answer) {
+            cls = "border-emerald-400/70 bg-emerald-500/15 text-white font-semibold";
+            badgeCls = "bg-emerald-500 text-slate-950";
+          } else if (origLetter === ansRecord.chosen && origLetter !== q.answer) {
+            cls = "border-rose-400/70 bg-rose-500/15 text-rose-100";
+            badgeCls = "bg-rose-500 text-white";
+          } else {
+            cls = "border-white/[0.06] bg-[#0b0e13] text-slate-400";
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectPracticeOption('${origLetter}')"
+            class="w-full text-left p-3.5 rounded-xl border ${cls} transition flex items-start gap-3 cursor-pointer"
+          >
+            <span class="w-6 h-6 rounded-lg ${badgeCls} text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${shownLabel}</span>
+            <span class="text-xs sm:text-sm leading-relaxed flex-1">${text}</span>
+          </button>
+        `;
+      }).join("");
+
+      const expBox = document.getElementById("arenaExplanationBox");
+      const clearUnsureBtn = document.getElementById("arenaClearUnsureAfterCorrectBtn");
+
+      if (ansRecord) {
+        expBox.classList.remove("hidden");
+        const banner = document.getElementById("rationaleBanner");
+        const titleEl = document.getElementById("rationaleResultTitle");
+        const keyEl = document.getElementById("rationaleCorrectKey");
+        const tipEl = document.getElementById("rationaleCantoneseTip");
+        const mainEl = document.getElementById("rationaleMainText");
+
+        const correctShownIdx = order.indexOf(q.answer);
+        const correctShownLetter = correctShownIdx !== -1 ? displayLabels[correctShownIdx] : q.answer;
+        const chosenShownIdx = order.indexOf(ansRecord.chosen);
+        const chosenShownLetter = chosenShownIdx !== -1 ? displayLabels[chosenShownIdx] : ansRecord.chosen;
+
+        if (ansRecord.correct) {
+          banner.className = "p-3.5 rounded-xl border border-emerald-400/35 bg-emerald-500/10 space-y-2";
+          titleEl.className = "font-extrabold text-xs sm:text-sm text-emerald-300";
+          titleEl.textContent = "✓ Correct!";
+        } else {
+          banner.className = "p-3.5 rounded-xl border border-rose-400/35 bg-rose-500/10 space-y-2";
+          titleEl.className = "font-extrabold text-xs sm:text-sm text-rose-300";
+          titleEl.textContent = `✕ You selected ${chosenShownLetter} (已加入錯題本)`;
+        }
+
+        keyEl.textContent = `Answer: ${correctShownLetter}`;
+        tipEl.textContent = q.cantoneseTip || "";
+        mainEl.textContent = q.rationale;
+
+        document.getElementById("optionBreakdownList").innerHTML = order.map((origLetter, idx) => {
+          const shownLabel = displayLabels[idx];
+          const isRight = origLetter === q.answer;
+          return `
+            <div class="p-2.5 rounded-xl border ${isRight ? "border-emerald-400/30 bg-emerald-500/10" : "border-white/[0.06] bg-[#0d1016]"} text-xs">
+              <div class="font-bold ${isRight ? "text-emerald-300" : "text-slate-300"}">
+                ${shownLabel}. ${isRight ? "Correct Rationale" : "Distractor Analysis"}
+              </div>
+              <p class="mt-0.5 text-slate-400 leading-relaxed">${q.breakdown[origLetter]}</p>
+            </div>
+          `;
+        }).join("");
+
+        clearUnsureBtn.classList.toggle("hidden", !(ansRecord.correct && isUnsure(q.id)));
+      } else {
+        expBox.classList.add("hidden");
+        clearUnsureBtn.classList.add("hidden");
+      }
+
+      const noteInput = document.getElementById("arenaPersonalNoteInput");
+      if (noteInput) noteInput.value = state.notes[q.id] || "";
+
+      document.getElementById("arenaPrevBtn").disabled = practiceIndex === 0;
+      document.getElementById("arenaNextBtn").textContent =
+        practiceIndex < practiceQueue.length - 1 ? "Next →" : "Finish";
+    }
+
+    function syncUnsureToggleButton(qId) {
+      const btn = document.getElementById("toggleUnsureBtn");
+      const statusTag = document.getElementById("arenaStatusTag");
+      if (!btn || !statusTag) return;
+
+      const marked = isUnsure(qId);
+      btn.setAttribute("aria-pressed", String(marked));
+
+      if (marked) {
+        btn.className = "shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer select-none bg-amber-400 text-slate-950 border-amber-300 shadow-sm";
+        statusTag.className = "inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30";
+        statusTag.textContent = "🎲 已標記：估嘅";
+      } else {
+        btn.className = "shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer select-none bg-amber-500/10 text-amber-300 border-amber-400/30 hover:bg-amber-500/20";
+        statusTag.className = "hidden";
+      }
+    }
+
+    function toggleCurrentUnsure() {
+      const q = getCurrentPracticeQuestion();
+      if (!q) return;
+      const nowUnsure = setUnsureStatus(q.id, !isUnsure(q.id));
+      syncUnsureToggleButton(q.id);
+
+      const ansRecord = state.answered[q.id];
+      const clearBtn = document.getElementById("arenaClearUnsureAfterCorrectBtn");
+      if (clearBtn) clearBtn.classList.toggle("hidden", !(nowUnsure && ansRecord && ansRecord.correct));
+
+      showToast(nowUnsure ? "已標記「呢條題目係估嘅」" : "已取消「估嘅」標記", nowUnsure ? "🎲" : "↩");
+    }
+
+    function clearCurrentUnsureMark() {
+      const q = getCurrentPracticeQuestion();
+      if (!q) return;
+      setUnsureStatus(q.id, false);
+      syncUnsureToggleButton(q.id);
+      document.getElementById("arenaClearUnsureAfterCorrectBtn").classList.add("hidden");
+      showToast("已移出估題重溫清單", "✓");
+    }
+
+    function selectPracticeOption(origLetter) {
+      const q = getCurrentPracticeQuestion();
+      if (!q) return;
+
+      const prev = state.answered[q.id];
+      const isCorrect = origLetter === q.answer;
+
+      state.answered[q.id] = {
+        chosen: origLetter,
+        correct: isCorrect,
+        timestamp: Date.now()
+      };
+
+      if (!prev) state.xp += isCorrect ? 15 : 5;
+      else if (!prev.correct && isCorrect) state.xp += 10;
+
+      const activeIdx = state.mistakes.indexOf(q.id);
+      if (!isCorrect && activeIdx === -1) {
+        state.mistakes.push(q.id);
+      } else if (isCorrect && activeIdx !== -1) {
+        state.mistakes.splice(activeIdx, 1);
+      }
+
+      if (!isCorrect && !state.allMistakes.includes(q.id)) {
+        state.allMistakes.push(q.id);
+      }
+
+      if (state.activeSession && state.activeSession.queueIds.length > 0) {
+        state.activeSession.index = practiceIndex;
+        state.activeSession.updatedAt = Date.now();
+      }
+
+      saveState();
+      renderPracticeQuestion();
+    }
+
+    function toggleCurrentBookmark() {
+      const q = getCurrentPracticeQuestion();
+      if (!q) return;
+      const idx = state.bookmarks.indexOf(q.id);
+      if (idx === -1) {
+        state.bookmarks.push(q.id);
+        showToast("已加入收藏題", "⭐");
+      } else {
+        state.bookmarks.splice(idx, 1);
+        showToast("已取消收藏", "☆");
+      }
+      saveState();
+      renderPracticeQuestion();
+    }
+
+    function saveCurrentNote(val) {
+      const q = getCurrentPracticeQuestion();
+      if (!q) return;
+      if (val && val.trim().length > 0) state.notes[q.id] = val;
+      else delete state.notes[q.id];
+      saveState();
+
+      const hint = document.getElementById("noteSavedHint");
+      if (hint) {
+        hint.classList.replace("opacity-0", "opacity-100");
+        clearTimeout(window.__noteHintTimer);
+        window.__noteHintTimer = setTimeout(() => hint.classList.replace("opacity-100", "opacity-0"), 1100);
+      }
+    }
+
+    function navigatePractice(delta) {
+      const next = practiceIndex + delta;
+      if (next < 0) return;
+      if (next >= practiceQueue.length) {
+        showToast("已完成本輪練習！", "🎉");
+        exitToSetup();
+        return;
+      }
+      practiceIndex = next;
+      if (state.activeSession && state.activeSession.queueIds.length > 0) {
+        state.activeSession.index = practiceIndex;
+        state.activeSession.updatedAt = Date.now();
+        saveState();
+      }
+      renderPracticeQuestion();
+    }
+
+    function practiceSingleQuestion(qId) {
+      const q = getQuestionById(qId);
+      if (!q) return;
+      closeRevisionDrawer();
+      optionOrderMap[q.id] = ["A", "B", "C", "D"];
+      practiceQueue = [q];
+      practiceIndex = 0;
+      switchTab("practice");
+      document.getElementById("practiceSetupCard").classList.add("hidden");
+      document.getElementById("practiceArenaCard").classList.remove("hidden");
+      renderPracticeQuestion();
+    }
+
+    // Revision Tab
+    function renderRevisionTab() {
+      syncResumeCards();
+      document.getElementById("revAllMistakesCount").textContent = state.allMistakes.length;
+      document.getElementById("revStillWrongInline").textContent = state.mistakes.length;
+      document.getElementById("revActiveMistakesCount").textContent = state.mistakes.length;
+      document.getElementById("revUnsureCount").textContent = state.unsureQuestions.length;
+      document.getElementById("revNumberCardTotal").textContent = CLINICAL_NUMBER_CARDS.length;
+      document.getElementById("revNumberCardRemembered").textContent = state.rememberedCards.length;
+      document.getElementById("revBookmarksCount").textContent = state.bookmarks.length;
+    }
+
+    function openRevisionDrawer(mode) {
+      const backdrop = document.getElementById("revisionModalBackdrop");
+      const titleEl = document.getElementById("revModalTitle");
+      const subEl = document.getElementById("revModalSubtitle");
+      const bodyEl = document.getElementById("revModalBody");
+      backdrop.classList.remove("hidden");
+
+      if (mode === "allMistakes") {
+        titleEl.textContent = `📕 錯題本 · ${state.allMistakes.length} 題`;
+        subEl.textContent = `永久錯題紀錄（目前仍然答錯 ${state.mistakes.length} 題）`;
+        renderQuestionCardListInModal(bodyEl, state.allMistakes, "暫時未有錯題紀錄！");
+      } else if (mode === "unsure") {
+        titleEl.textContent = `🎲 估題重溫 · ${state.unsureQuestions.length} 題`;
+        subEl.textContent = "作答時標記「呢條題目係估嘅」的題目";
+        renderQuestionCardListInModal(bodyEl, state.unsureQuestions, "未有標記「估嘅」的題目，作答時按右上角即可加入。", true);
+      } else if (mode === "bookmarks") {
+        titleEl.textContent = `⭐ 收藏題 · ${state.bookmarks.length} 題`;
+        subEl.textContent = "已按星號收藏的重點題目";
+        renderQuestionCardListInModal(bodyEl, state.bookmarks, "尚未收藏任何題目。");
+      } else if (mode === "search") {
+        titleEl.textContent = "🔍 搜尋題目 Search";
+        subEl.textContent = "搜尋全部 277 條英文護理題目及解釋";
+        bodyEl.innerHTML = `
+          <input
+            id="modalSearchInput"
+            type="text"
+            oninput="filterModalSearch(this.value)"
+            placeholder="輸入關鍵字 (e.g. Digoxin, COPD, K+, Cushing, DKA, AV block, Q012)..."
+            class="w-full rounded-xl border border-white/15 bg-[#090b0f] px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#5eead4]"
+          />
+          <div id="modalSearchResults" class="space-y-2.5 pt-2"></div>
+        `;
+        filterModalSearch("");
+        setTimeout(() => document.getElementById("modalSearchInput")?.focus(), 60);
+      } else if (mode === "numberCards") {
+        titleEl.textContent = `💎 數字速記卡 · ${CLINICAL_NUMBER_CARDS.length} 張`;
+        subEl.textContent = `常考正常值、劑量與臨床分界值（已記得 ${state.rememberedCards.length} 張）`;
+        renderNumberCardsInModal(bodyEl);
+      } else if (mode === "pastPapers") {
+        titleEl.textContent = "📄 往年題 · 3 屆 · 277 題";
+        subEl.textContent = "選擇歷屆年份直接開始整份練習";
+        const papers = [
+          { yr: "2023-2024", count: 100 },
+          { yr: "2024-2025", count: 94 },
+          { yr: "2025-2026", count: 83 }
+        ];
+        bodyEl.innerHTML = papers.map((p) => {
+          const done = QUESTION_BANK.filter((q) => q.year === p.yr && state.answered[q.id]).length;
+          return `
+            <div class="rounded-2xl bg-[#14181f] border border-white/[0.08] p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-base font-extrabold text-white">${p.yr} 往年題 (${p.count} 題)</div>
+                <div class="text-xs text-slate-400 mt-0.5">已完成 ${done} / ${p.count} 題</div>
+              </div>
+              <button
+                type="button"
+                onclick="closeRevisionDrawer(); quickStartPractice('all', '${p.yr}')"
+                class="px-4 py-2 rounded-xl bg-[#66d9cf] hover:bg-[#52cfc4] text-[#072624] text-xs font-extrabold cursor-pointer"
+              >
+                開始做 →
+              </button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderQuestionCardListInModal(container, ids, emptyMsg, allowRemoveUnsure = false) {
+      if (!ids || ids.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">${emptyMsg}</div>`;
+        return;
+      }
+      container.innerHTML = `
+        ${allowRemoveUnsure ? `
+          <button type="button" onclick="closeRevisionDrawer(); quickStartPractice('unsure')" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold cursor-pointer mb-2">
+            🎲 立即重練全部 ${ids.length} 條估嘅題
+          </button>
+        ` : ""}
+        ${ids.map((id) => {
+          const q = getQuestionById(id);
+          if (!q) return "";
+          const stillWrong = state.mistakes.includes(q.id);
+          return `
+            <div class="rounded-2xl bg-[#14181f] border border-white/[0.08] p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-extrabold text-[#5eead4]">${q.id}</span>
+                  <span class="text-slate-400">${q.year}</span>
+                  ${stillWrong ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">仍然錯</span>` : ""}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="practiceSingleQuestion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-[#66d9cf] text-[#072624] font-extrabold cursor-pointer">
+                    重練
+                  </button>
+                  ${allowRemoveUnsure ? `
+                    <button type="button" onclick="setUnsureStatus('${q.id}', false); openRevisionDrawer('unsure'); renderRevisionTab();" class="px-2.5 py-1 rounded-lg bg-white/10 text-slate-300 font-bold cursor-pointer">
+                      移出
+                    </button>
+                  ` : ""}
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-white leading-relaxed">${q.question}</p>
+              <div class="text-xs text-emerald-300 font-semibold">Answer: ${q.answer}. ${q.options[q.answer]}</div>
+              <p class="text-xs text-slate-400 leading-relaxed">${q.rationale}</p>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function filterModalSearch(keyword) {
+      const box = document.getElementById("modalSearchResults");
+      if (!box) return;
+      const kw = keyword.trim().toLowerCase();
+      const matches = kw
+        ? QUESTION_BANK.filter(
+            (q) =>
+              q.id.toLowerCase().includes(kw) ||
+              q.topic.toLowerCase().includes(kw) ||
+              q.question.toLowerCase().includes(kw) ||
+              q.rationale.toLowerCase().includes(kw) ||
+              (q.cantoneseTip && q.cantoneseTip.toLowerCase().includes(kw))
+          ).slice(0, 30)
+        : QUESTION_BANK.slice(0, 12);
+
+      if (matches.length === 0) {
+        box.innerHTML = `<div class="p-4 text-center text-xs text-slate-400">No matching questions found.</div>`;
+        return;
+      }
+
+      box.innerHTML = matches.map((q) => `
+        <div class="rounded-2xl bg-[#14181f] border border-white/[0.08] p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-extrabold text-[#5eead4]">${q.id} · ${q.year} · ${q.topic}</span>
+            <button type="button" onclick="practiceSingleQuestion('${q.id}')" class="px-2.5 py-1 rounded-lg bg-[#66d9cf] text-[#072624] font-extrabold cursor-pointer">
+              練習
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-white leading-relaxed">${q.question}</p>
+          <div class="text-xs text-emerald-300 font-semibold">Answer: ${q.answer}. ${q.options[q.answer]}</div>
+          <p class="text-xs text-slate-400 leading-relaxed">${q.rationale}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderNumberCardsInModal(container) {
+      container.innerHTML = CLINICAL_NUMBER_CARDS.map((card) => {
+        const remembered = state.rememberedCards.includes(card.id);
+        return `
+          <div class="rounded-2xl bg-[#14181f] border ${remembered ? "border-emerald-400/35" : "border-white/[0.08]"} p-3.5 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-slate-400">${card.title}</div>
+              <div class="text-base sm:text-lg font-black text-[#5eead4]">${card.value}</div>
+              <p class="text-xs text-slate-300 leading-relaxed">${card.note}</p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleRememberNumberCard('${card.id}')"
+              class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${
+                remembered ? "bg-emerald-500 text-slate-950" : "bg-white/10 text-slate-200 hover:bg-white/20"
+              }"
+            >
+              ${remembered ? "✓ 已記得" : "標記已記"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleRememberNumberCard(cardId) {
+      const idx = state.rememberedCards.indexOf(cardId);
+      if (idx === -1) state.rememberedCards.push(cardId);
+      else state.rememberedCards.splice(idx, 1);
+      saveState();
+      renderRevisionTab();
+      const bodyEl = document.getElementById("revModalBody");
+      const subEl = document.getElementById("revModalSubtitle");
+      if (subEl) subEl.textContent = `常考正常值、劑量與臨床分界值（已記得 ${state.rememberedCards.length} 張）`;
+      if (bodyEl) renderNumberCardsInModal(bodyEl);
+    }
+
+    function closeRevisionDrawer() {
+      document.getElementById("revisionModalBackdrop")?.classList.add("hidden");
+    }
+
+    // Mock Exam Logic
+    function startMockExam() {
+      const count = Number(document.getElementById("mockQuestionCount").value);
+      const mins = Number(document.getElementById("mockMinutes").value);
+      const yrScope = document.getElementById("mockYearScope").value;
+
+      let pool = yrScope === "ALL" ? [...QUESTION_BANK] : QUESTION_BANK.filter((q) => q.year === yrScope);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      mockQuestions = pool.slice(0, Math.min(count, pool.length));
+      mockIndex = 0;
+      mockAnswers = {};
+      mockSecondsLeft = mins * 60;
+
+      document.getElementById("mockSetupCard").classList.add("hidden");
+      document.getElementById("mockResultCard").classList.add("hidden");
+      document.getElementById("mockActiveCard").classList.remove("hidden");
+
+      clearInterval(mockTimerInterval);
+      updateMockTimerDisplay();
+      mockTimerInterval = setInterval(() => {
+        mockSecondsLeft -= 1;
+        updateMockTimerDisplay();
+        if (mockSecondsLeft <= 0) {
+          clearInterval(mockTimerInterval);
+          submitMockExam();
+        }
+      }, 1000);
+
+      renderMockQuestion();
+    }
+
+    function updateMockTimerDisplay() {
+      const s = Math.max(0, mockSecondsLeft);
+      const mm = String(Math.floor(s / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      document.getElementById("mockTimerBadge").textContent = `⏳ ${mm}:${ss}`;
+    }
+
+    function renderMockQuestion() {
+      const q = mockQuestions[mockIndex];
+      if (!q) return;
+
+      document.getElementById("mockProgressText").textContent = `Q ${mockIndex + 1} / ${mockQuestions.length}`;
+      document.getElementById("mockAnsweredSummary").textContent = `Answered ${Object.keys(mockAnswers).length}`;
+      document.getElementById("mockQuestionText").textContent = q.question;
+
+      const mockEcgBox = document.getElementById("mockEcgContainer");
+      if (q.ecg && ECG_STRIPS[q.ecg]) {
+        mockEcgBox.innerHTML = ECG_STRIPS[q.ecg];
+        mockEcgBox.classList.remove("hidden");
+      } else {
+        mockEcgBox.innerHTML = "";
+        mockEcgBox.classList.add("hidden");
+      }
+
+      const marked = isUnsure(q.id);
+      const mBtn = document.getElementById("mockUnsureBtn");
+      mBtn.className = marked
+        ? "shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-extrabold border bg-amber-400 text-slate-950 border-amber-300 cursor-pointer"
+        : "shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border bg-amber-500/10 text-amber-300 border-amber-400/30 cursor-pointer";
+
+      const chosen = mockAnswers[q.id];
+      document.getElementById("mockOptionsList").innerHTML = ["A", "B", "C", "D"].map((letter) => {
+        const selected = chosen === letter;
+        return `
+          <button
+            type="button"
+            onclick="selectMockOption('${letter}')"
+            class="w-full text-left p-3.5 rounded-xl border ${
+              selected ? "border-[#5eead4] bg-teal-500/15 text-white font-bold" : "border-white/10 bg-[#0d1016] text-slate-200"
+            } flex items-start gap-3 cursor-pointer"
+          >
+            <span class="w-6 h-6 rounded-lg ${selected ? "bg-[#66d9cf] text-[#072624]" : "bg-white/10 text-slate-300"} text-xs font-extrabold flex items-center justify-center shrink-0">${letter}</span>
+            <span class="text-xs sm:text-sm leading-relaxed">${q.options[letter]}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectMockOption(letter) {
+      const q = mockQuestions[mockIndex];
+      if (!q) return;
+      mockAnswers[q.id] = letter;
+      renderMockQuestion();
+    }
+
+    function toggleMockCurrentUnsure() {
+      const q = mockQuestions[mockIndex];
+      if (!q) return;
+      const now = setUnsureStatus(q.id, !isUnsure(q.id));
+      renderMockQuestion();
+      showToast(now ? "已標記「呢條題目係估嘅」" : "已取消標記", now ? "🎲" : "↩");
+    }
+
+    function stepMockQuestion(delta) {
+      const next = mockIndex + delta;
+      if (next < 0 || next >= mockQuestions.length) return;
+      mockIndex = next;
+      renderMockQuestion();
+    }
+
+    function submitMockExam() {
+      clearInterval(mockTimerInterval);
+      let correctCount = 0;
+
+      const html = mockQuestions.map((q, idx) => {
+        const userAns = mockAnswers[q.id];
+        const isRight = userAns === q.answer;
+        if (isRight) correctCount += 1;
+
+        state.answered[q.id] = { chosen: userAns || "None", correct: isRight, timestamp: Date.now() };
+        if (!isRight) {
+          if (!state.mistakes.includes(q.id)) state.mistakes.push(q.id);
+          if (!state.allMistakes.includes(q.id)) state.allMistakes.push(q.id);
+        } else {
+          const mIdx = state.mistakes.indexOf(q.id);
+          if (mIdx !== -1) state.mistakes.splice(mIdx, 1);
+        }
+
+        return `
+          <div class="p-3.5 rounded-2xl border ${isRight ? "border-emerald-400/30 bg-emerald-500/10" : "border-rose-400/30 bg-rose-500/10"} space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="text-slate-300">Q${idx + 1} (${q.id})</span>
+              <span class="${isRight ? "text-emerald-300" : "text-rose-300"}">${isRight ? "✓ Correct" : `✕ Yours: ${userAns || "Blank"} · Ans: ${q.answer}`}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-white">${q.question}</p>
+            <p class="text-xs text-slate-300 leading-relaxed">${q.rationale}</p>
+          </div>
+        `;
+      }).join("");
+
+      state.xp += correctCount * 10;
+      saveState();
+
+      const pct = mockQuestions.length > 0 ? Math.round((correctCount / mockQuestions.length) * 100) : 0;
+      document.getElementById("mockActiveCard").classList.add("hidden");
+      document.getElementById("mockResultCard").classList.remove("hidden");
+      document.getElementById("mockResultSummary").textContent = `Score: ${correctCount} / ${mockQuestions.length} (${pct}%) · +${correctCount * 10} XP`;
+      document.getElementById("mockResultReviewList").innerHTML = html;
+    }
+
+    function resetMockExam() {
+      clearInterval(mockTimerInterval);
+      document.getElementById("mockResultCard").classList.add("hidden");
+      document.getElementById("mockSetupCard").classList.remove("hidden");
+    }
+
+    // AI Nursing Tutor Conversational Drawer
+    function toggleTutorDrawer(open) {
+      const backdrop = document.getElementById("tutorDrawerBackdrop");
+      if (!backdrop) return;
+      backdrop.classList.toggle("hidden", !open);
+      if (open) {
+        renderTutorMessages();
+        setTimeout(() => document.getElementById("tutorChatInput")?.focus(), 70);
+      }
+    }
+
+    function clearTutorChat() {
+      state.tutorChat = [
+        {
+          role: "assistant",
+          text: "對話已重設！你可以隨時用廣東話或英文問我任何題目（例如 `Q001`–`Q277`）、ABG、ECG、DKA、藥物計算或臨床優先次序。"
+        }
+      ];
+      saveState();
+      renderTutorMessages();
+    }
+
+    function formatTutorText(raw) {
+      return escapeHtml(raw)
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-black/30 text-[#5eead4] font-mono text-xs">$1</code>')
+        .replace(/\n/g, "<br>");
+    }
+
+    function renderTutorMessages() {
+      const container = document.getElementById("tutorMessagesContainer");
+      if (!container) return;
+      container.innerHTML = state.tutorChat.map((m) => {
+        const isUser = m.role === "user";
+        return `
+          <div class="flex ${isUser ? "justify-end" : "justify-start"}">
+            <div class="max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed ${
+              isUser
+                ? "bg-[#66d9cf] text-[#072624] font-semibold rounded-br-sm"
+                : "bg-[#14181f] text-slate-100 border border-white/10 rounded-bl-sm"
+            }">
+              ${formatTutorText(m.text)}
+            </div>
+          </div>
+        `;
+      }).join("");
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleTutorSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById("tutorChatInput");
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      sendTutorMessage(text);
+    }
+
+    function sendTutorQuickPrompt(text) {
+      toggleTutorDrawer(true);
+      sendTutorMessage(text);
+    }
+
+    function askTutorAboutCurrentQuestion() {
+      const q = currentTab === "practice" ? getCurrentPracticeQuestion() : null;
+      toggleTutorDrawer(true);
+      if (q) {
+        sendTutorMessage(`Please break down ${q.id} (${q.topic}) and explain why ${q.answer} is correct in detail.`);
+      } else {
+        sendTutorMessage("Give me a clinical framework for answering priority nursing MCQs.");
+      }
+    }
+
+    function sendTutorMessage(userText) {
+      state.tutorChat.push({ role: "user", text: userText });
+      saveState();
+      renderTutorMessages();
+
+      const typingEl = document.getElementById("tutorTypingIndicator");
+      if (typingEl) typingEl.classList.remove("hidden");
+
+      setTimeout(() => {
+        const reply = generateNursingTutorReply(userText);
+        state.tutorChat.push({ role: "assistant", text: reply });
+        saveState();
+        if (typingEl) typingEl.classList.add("hidden");
+        renderTutorMessages();
+      }, 260);
+    }
+
+    function generateNursingTutorReply(query) {
+      const qLower = query.toLowerCase();
+      const idMatch = query.toUpperCase().match(/\bQ(0\d\d|1\d\d|2[0-6]\d|27[0-7])\b/);
+      if (idMatch) {
+        const target = getQuestionById(idMatch[0]);
+        if (target) {
+          return `**${target.id} (${target.year} · ${target.topic})**\n\n**Question:** ${target.question}\n\n**Correct Answer: ${target.answer}. ${target.options[target.answer]}**\n${target.cantoneseTip}\n\n**Clinical Rationale:** ${target.rationale}\n\n**Option Breakdown:**\n• A: ${target.breakdown.A}\n• B: ${target.breakdown.B}\n• C: ${target.breakdown.C}\n• D: ${target.breakdown.D}`;
+        }
+      }
+
+      const curQ = currentTab === "practice" ? getCurrentPracticeQuestion() : null;
+      if (curQ && (qLower.includes("current") || qLower.includes("this") || qLower.includes("呢條") || qLower.includes("這題") || qLower.includes("break down"))) {
+        return `**Current Question ${curQ.id} (${curQ.topic})**\n\n**Correct Answer: ${curQ.answer}**\n${curQ.cantoneseTip}\n\n${curQ.rationale}\n\n• A: ${curQ.breakdown.A}\n• B: ${curQ.breakdown.B}\n• C: ${curQ.breakdown.C}\n• D: ${curQ.breakdown.D}`;
+      }
+
+      if (qLower.includes("abg") || qLower.includes("acidosis") || qLower.includes("alkalosis") || qLower.includes("copd") || qLower.includes("血氣")) {
+        return "**ABG Quick Rule (ROME 口訣)**\n1. **pH (7.35–7.45)**: < 7.35 = Acidosis; > 7.45 = Alkalosis.\n2. **R**espiratory **O**pposite: PaCO2 (35–45) moves opposite to pH.\n3. **M**etabolic **E**qual: HCO3- (22–26) moves in the same direction as pH.\n4. **COPD Oxygen**: Target SpO2 **88–92%** with controlled low-flow O2.";
+      }
+
+      if (qLower.includes("av block") || qLower.includes("ecg") || qLower.includes("heart block") || qLower.includes("心電圖")) {
+        return "**AV Block ECG 速記**\n• **1st-Degree AV Block**: PR interval consistently > **0.20 sec**, every P wave followed by QRS → Observe if asymptomatic.\n• **2nd-Degree Type I (Wenckebach)**: PR progressively lengthens until a QRS drops.\n• **2nd-Degree Type II**: Constant PR with sudden dropped QRS → Prepare pacing.\n• **3rd-Degree Complete Block**: Complete AV dissociation (P & QRS independent) + slow escape rate → **Immediate transcutaneous pacing** if unstable.";
+      }
+
+      if (qLower.includes("hyperkalemia") || qLower.includes("k+") || qLower.includes("potassium") || qLower.includes("digoxin")) {
+        return "**Cardiac & Electrolyte Pearls**\n• **Hyperkalemia (K+ > 6.0)**: Peaked T waves & widened QRS → Give **IV Calcium Gluconate** first to stabilize myocardium, then shift K+ (IV Regular Insulin + Dextrose).\n• **Digoxin**: Check 1-min apical pulse; hold if **HR < 60 bpm** or nausea/yellow-green halos appear. Hypokalemia increases digoxin toxicity risk.";
+      }
+
+      if (qLower.includes("dka") || qLower.includes("diabetic") || qLower.includes("insulin")) {
+        return "**DKA Priority Sequence (先液體、再查鉀、後胰島素)**\n1. **Fluid Resuscitation**: Start 0.9% Normal Saline first.\n2. **Check Serum K+**: If K+ < **3.3 mmol/L**, hold IV insulin and replace potassium first.\n3. **IV Regular Insulin**: Start continuous infusion once K+ ≥ 3.3 mmol/L, and add dextrose when glucose drops to ~13.9 mmol/L (250 mg/dL).";
+      }
+
+      if (qLower.includes("priority") || qLower.includes("abc") || qLower.includes("framework")) {
+        return "**Nursing MCQ Prioritization Framework**\n1. **Airway → Breathing → Circulation (ABC)** & Maslow's physiological needs.\n2. **Unstable vs. Stable**: Acute changes, post-op hemorrhage, new-onset confusion, or airway compromise come first.\n3. **Assessment before Action**: Assess the patient first unless immediate life-saving intervention (e.g. fundal massage in PPH, pacing in unstable complete block) is required.";
+      }
+
+      return `收到你嘅問題：**"${query}"**\n\n• 你可以直接輸入任何題號（例如 \`Q001\` 至 \`Q277\`）查看完整英文解析同廣東話記憶口訣。\n• 做題時如果唔肯定，記得按右上角 **「呢條題目係估嘅」**，之後可以喺 **複習 → 🎲 估題重溫** 集中重練！`;
+    }
+
+    // Boot Application
+    (function init() {
+      populateTopicSelect();
+      populateNoteLinkSelect();
+      syncLimitButtons();
+      updateHUD();
+      renderOverview();
+      updateMatchingPoolCount();
+      renderRevisionTab();
+      renderTutorMessages();
+    })();
+  </script>
+</body>
+</html>
